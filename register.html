@@ -26,8 +26,8 @@
         --brand-500: #06b6d4;
         --brand-600: #0891b2;
         --brand-700: #0e7490;
-        --accent-500: #6366f1;
-        --accent-600: #4f46e5;
+        --accent-500: #94a3b8;
+        --accent-600: #64748b;
         --ink-900: #0f172a;
         --ink-700: #334155;
         --ink-500: #64748b;
@@ -56,11 +56,8 @@
         margin: 0;
         min-height: 100vh;
         color: var(--ink-900);
-        background: radial-gradient(
-            1100px 600px at 12% -8%,
-            #cffafe 0%,
-            transparent 55%
-          ),
+        background:
+          radial-gradient(1100px 600px at 12% -8%, #cffafe 0%, transparent 55%),
           radial-gradient(900px 600px at 105% 0%, #e0e7ff 0%, transparent 50%),
           var(--bg);
         padding: 40px 20px;
@@ -81,7 +78,12 @@
       .sidebar {
         position: relative;
         padding: 40px 32px;
-        background: linear-gradient(160deg, #0e7490 0%, #0891b2 45%, #4f46e5 130%);
+        background: linear-gradient(
+          160deg,
+          #0e7490 0%,
+          #0891b2 45%,
+          #64748b 130%
+        );
         color: #fff;
         overflow: hidden;
       }
@@ -90,7 +92,8 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: radial-gradient(
+        background:
+          radial-gradient(
             420px 280px at 80% 15%,
             rgba(255, 255, 255, 0.16),
             transparent 60%
@@ -171,7 +174,10 @@
         cursor: pointer;
         color: rgba(255, 255, 255, 0.78);
         text-decoration: none;
-        transition: background 0.25s, color 0.25s, transform 0.2s;
+        transition:
+          background 0.25s,
+          color 0.25s,
+          transform 0.2s;
       }
 
       .step:hover {
@@ -294,7 +300,9 @@
         margin-bottom: 22px;
         background: var(--surface);
         box-shadow: var(--shadow-sm);
-        transition: box-shadow 0.3s, border-color 0.3s;
+        transition:
+          box-shadow 0.3s,
+          border-color 0.3s;
       }
 
       .section:hover {
@@ -365,7 +373,10 @@
         font-size: 14.5px;
         color: var(--ink-900);
         background: #f8fafc;
-        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
       }
 
       .form-control::placeholder {
@@ -454,7 +465,9 @@
         border: 1.5px solid var(--line);
         border-radius: 12px;
         cursor: pointer;
-        transition: border-color 0.2s, background 0.2s;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
         background: #f8fafc;
       }
 
@@ -516,7 +529,10 @@
         font-size: 15px;
         font-weight: 700;
         cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.25s, background 0.2s;
+        transition:
+          transform 0.2s,
+          box-shadow 0.25s,
+          background 0.2s;
         display: inline-flex;
         align-items: center;
         gap: 9px;
@@ -524,7 +540,11 @@
 
       .btn-primary-app {
         color: #fff;
-        background: linear-gradient(120deg, var(--brand-600), var(--accent-600));
+        background: linear-gradient(
+          120deg,
+          var(--brand-600),
+          var(--accent-600)
+        );
         box-shadow: 0 12px 24px -8px rgba(8, 145, 178, 0.55);
       }
 
@@ -620,7 +640,11 @@
         </p>
 
         <nav class="steps" id="stepNav">
-          <a href="#sec-personal" class="step active" data-target="sec-personal">
+          <a
+            href="#sec-personal"
+            class="step active"
+            data-target="sec-personal"
+          >
             <span class="step-dot"><i class="fas fa-id-card"></i></span>
             <span class="step-label">ข้อมูลส่วนตัว</span>
           </a>
@@ -656,7 +680,10 @@
       <main class="main">
         <div class="main-head">
           <h2>ลงทะเบียนผู้ป่วยใหม่</h2>
-          <p>กรุณากรอกข้อมูลให้ครบถ้วน ช่องที่มี <span class="required">*</span> เป็นข้อมูลที่จำเป็น</p>
+          <p>
+            กรุณากรอกข้อมูลให้ครบถ้วน ช่องที่มี
+            <span class="required">*</span> เป็นข้อมูลที่จำเป็น
+          </p>
         </div>
 
         <div class="success-message" id="successMessage">
@@ -680,38 +707,83 @@
 
             <div class="grid-2">
               <div class="field">
-                <label for="firstName">ชื่อ <span class="required">*</span></label>
+                <label for="firstName"
+                  >ชื่อ <span class="required">*</span></label
+                >
                 <div class="input-icon">
-                  <input type="text" class="form-control" id="firstName" name="firstName" placeholder="กรุณากรอกชื่อ" required />
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="กรุณากรอกชื่อ"
+                    required
+                  />
                   <i class="fas fa-user"></i>
-                  <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกชื่อ</div>
+                  <div class="invalid-feedback">
+                    <i class="fas fa-circle-exclamation"></i> กรุณากรอกชื่อ
+                  </div>
                 </div>
               </div>
 
               <div class="field">
-                <label for="lastName">นามสกุล <span class="required">*</span></label>
+                <label for="lastName"
+                  >นามสกุล <span class="required">*</span></label
+                >
                 <div class="input-icon">
-                  <input type="text" class="form-control" id="lastName" name="lastName" placeholder="กรุณากรอกนามสกุล" required />
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="กรุณากรอกนามสกุล"
+                    required
+                  />
                   <i class="fas fa-user"></i>
-                  <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกนามสกุล</div>
+                  <div class="invalid-feedback">
+                    <i class="fas fa-circle-exclamation"></i> กรุณากรอกนามสกุล
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="grid-2">
               <div class="field">
-                <label for="idNumber">เลขประจำตัวประชาชน <span class="required">*</span></label>
+                <label for="idNumber"
+                  >เลขประจำตัวประชาชน <span class="required">*</span></label
+                >
                 <div class="input-icon">
-                  <input type="text" class="form-control" id="idNumber" name="idNumber" placeholder="X-XXXX-XXXXX-XX-X" required pattern="[0-9\-]{17}" />
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="idNumber"
+                    name="idNumber"
+                    placeholder="X-XXXX-XXXXX-XX-X"
+                    required
+                    pattern="[0-9\-]{17}"
+                  />
                   <i class="fas fa-address-card"></i>
-                  <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกเลขประจำตัวประชาชนให้ถูกต้อง (17 หลัก)</div>
+                  <div class="invalid-feedback">
+                    <i class="fas fa-circle-exclamation"></i>
+                    กรุณากรอกเลขประจำตัวประชาชนให้ถูกต้อง (17 หลัก)
+                  </div>
                 </div>
               </div>
 
               <div class="field">
-                <label for="dateOfBirth">วันเกิด <span class="required">*</span></label>
-                <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" required />
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณาเลือกวันเกิด</div>
+                <label for="dateOfBirth"
+                  >วันเกิด <span class="required">*</span></label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  id="dateOfBirth"
+                  name="dateOfBirth"
+                  required
+                />
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i> กรุณาเลือกวันเกิด
+                </div>
               </div>
             </div>
 
@@ -724,7 +796,9 @@
                   <option value="female">หญิง</option>
                   <option value="other">อื่น ๆ</option>
                 </select>
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณาเลือกเพศ</div>
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i> กรุณาเลือกเพศ
+                </div>
               </div>
 
               <div class="field">
@@ -757,48 +831,113 @@
             <div class="field">
               <label for="email">อีเมล <span class="required">*</span></label>
               <div class="input-icon">
-                <input type="email" class="form-control" id="email" name="email" placeholder="example@email.com" required />
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  placeholder="example@email.com"
+                  required
+                />
                 <i class="fas fa-envelope"></i>
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกอีเมลให้ถูกต้อง</div>
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i>
+                  กรุณากรอกอีเมลให้ถูกต้อง
+                </div>
               </div>
             </div>
 
             <div class="grid-2">
               <div class="field">
-                <label for="phone">เบอร์โทรศัพท์ <span class="required">*</span></label>
+                <label for="phone"
+                  >เบอร์โทรศัพท์ <span class="required">*</span></label
+                >
                 <div class="input-icon">
-                  <input type="tel" class="form-control" id="phone" name="phone" placeholder="0XX-XXXXX-XX" pattern="[0-9\-]{12}" required />
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="phone"
+                    name="phone"
+                    placeholder="0XX-XXXXX-XX"
+                    pattern="[0-9\-]{12}"
+                    required
+                  />
                   <i class="fas fa-mobile-screen"></i>
-                  <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง</div>
+                  <div class="invalid-feedback">
+                    <i class="fas fa-circle-exclamation"></i>
+                    กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง
+                  </div>
                 </div>
               </div>
 
               <div class="field">
                 <label for="phone2">เบอร์โทรศัพท์สำรอง</label>
                 <div class="input-icon">
-                  <input type="tel" class="form-control" id="phone2" name="phone2" placeholder="0XX-XXXXX-XX" pattern="[0-9\-]{12}" />
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="phone2"
+                    name="phone2"
+                    placeholder="0XX-XXXXX-XX"
+                    pattern="[0-9\-]{12}"
+                  />
                   <i class="fas fa-phone"></i>
                 </div>
               </div>
             </div>
 
             <div class="field">
-              <label for="address">ที่อยู่ <span class="required">*</span></label>
-              <textarea class="form-control" id="address" name="address" rows="3" placeholder="เลขที่ หมู่ที่ ซอย ถนน ตำบล อำเภอ จังหวัด" required></textarea>
-              <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกที่อยู่</div>
+              <label for="address"
+                >ที่อยู่ <span class="required">*</span></label
+              >
+              <textarea
+                class="form-control"
+                id="address"
+                name="address"
+                rows="3"
+                placeholder="เลขที่ หมู่ที่ ซอย ถนน ตำบล อำเภอ จังหวัด"
+                required
+              ></textarea>
+              <div class="invalid-feedback">
+                <i class="fas fa-circle-exclamation"></i> กรุณากรอกที่อยู่
+              </div>
             </div>
 
             <div class="grid-2">
               <div class="field">
-                <label for="province">จังหวัด <span class="required">*</span></label>
-                <input type="text" class="form-control" id="province" name="province" placeholder="กรุณากรอกจังหวัด" required />
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกจังหวัด</div>
+                <label for="province"
+                  >จังหวัด <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="province"
+                  name="province"
+                  placeholder="กรุณากรอกจังหวัด"
+                  required
+                />
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i> กรุณากรอกจังหวัด
+                </div>
               </div>
 
               <div class="field">
-                <label for="postalCode">รหัสไปรษณีย์ <span class="required">*</span></label>
-                <input type="text" class="form-control" id="postalCode" name="postalCode" placeholder="XXXXX" pattern="[0-9]{5}" required />
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกรหัสไปรษณีย์ 5 หลัก</div>
+                <label for="postalCode"
+                  >รหัสไปรษณีย์ <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="postalCode"
+                  name="postalCode"
+                  placeholder="XXXXX"
+                  pattern="[0-9]{5}"
+                  required
+                />
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i>
+                  กรุณากรอกรหัสไปรษณีย์ 5 หลัก
+                </div>
               </div>
             </div>
           </section>
@@ -806,7 +945,9 @@
           <!-- 3. ข้อมูลทางการแพทย์ -->
           <section class="section" id="sec-medical">
             <div class="section-title">
-              <div class="section-icon"><i class="fas fa-notes-medical"></i></div>
+              <div class="section-icon">
+                <i class="fas fa-notes-medical"></i>
+              </div>
               <div>
                 <h5>ข้อมูลทางการแพทย์</h5>
                 <span>ประวัติสุขภาพและการรักษา</span>
@@ -816,27 +957,58 @@
             <div class="field">
               <label>โรคประจำตัว</label>
               <div class="form-hint" style="margin-bottom: 12px">
-                <i class="fas fa-circle-info"></i> เลือกทั้งหมดที่มี (ถ้าไม่มี ไม่ต้องเลือก)
+                <i class="fas fa-circle-info"></i> เลือกทั้งหมดที่มี (ถ้าไม่มี
+                ไม่ต้องเลือก)
               </div>
               <div class="check-grid">
                 <div class="check-pill">
-                  <input class="form-check-input" type="checkbox" id="disease1" name="disease" value="hypertension" />
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="disease1"
+                    name="disease"
+                    value="hypertension"
+                  />
                   <label for="disease1">โรคความดันโลหิตสูง</label>
                 </div>
                 <div class="check-pill">
-                  <input class="form-check-input" type="checkbox" id="disease2" name="disease" value="diabetes" />
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="disease2"
+                    name="disease"
+                    value="diabetes"
+                  />
                   <label for="disease2">โรคเบาหวาน</label>
                 </div>
                 <div class="check-pill">
-                  <input class="form-check-input" type="checkbox" id="disease3" name="disease" value="asthma" />
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="disease3"
+                    name="disease"
+                    value="asthma"
+                  />
                   <label for="disease3">หอบหืด</label>
                 </div>
                 <div class="check-pill">
-                  <input class="form-check-input" type="checkbox" id="disease4" name="disease" value="heart" />
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="disease4"
+                    name="disease"
+                    value="heart"
+                  />
                   <label for="disease4">โรคหัวใจ</label>
                 </div>
                 <div class="check-pill">
-                  <input class="form-check-input" type="checkbox" id="disease5" name="disease" value="other" />
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="disease5"
+                    name="disease"
+                    value="other"
+                  />
                   <label for="disease5">อื่น ๆ</label>
                 </div>
               </div>
@@ -844,22 +1016,46 @@
 
             <div class="field">
               <label for="otherDisease">โรคอื่น ๆ (โปรดระบุ)</label>
-              <input type="text" class="form-control" id="otherDisease" name="otherDisease" placeholder="ระบุโรคอื่น ๆ" />
+              <input
+                type="text"
+                class="form-control"
+                id="otherDisease"
+                name="otherDisease"
+                placeholder="ระบุโรคอื่น ๆ"
+              />
             </div>
 
             <div class="field">
               <label for="allergies">ประวัติการแพ้ยา</label>
-              <textarea class="form-control" id="allergies" name="allergies" rows="2" placeholder="เช่น เพนิซิลิน, พาราเซตามอล, ฯลฯ"></textarea>
+              <textarea
+                class="form-control"
+                id="allergies"
+                name="allergies"
+                rows="2"
+                placeholder="เช่น เพนิซิลิน, พาราเซตามอล, ฯลฯ"
+              ></textarea>
             </div>
 
             <div class="field">
               <label for="surgery">ประวัติการผ่าตัด</label>
-              <textarea class="form-control" id="surgery" name="surgery" rows="2" placeholder="ระบุประวัติการผ่าตัด พร้อมปี พ.ศ."></textarea>
+              <textarea
+                class="form-control"
+                id="surgery"
+                name="surgery"
+                rows="2"
+                placeholder="ระบุประวัติการผ่าตัด พร้อมปี พ.ศ."
+              ></textarea>
             </div>
 
             <div class="field">
               <label for="currentMedication">ยาที่ใช้อยู่ในปัจจุบัน</label>
-              <textarea class="form-control" id="currentMedication" name="currentMedication" rows="2" placeholder="ระบุชื่อยา ปริมาณ และความถี่ในการบริหารยา"></textarea>
+              <textarea
+                class="form-control"
+                id="currentMedication"
+                name="currentMedication"
+                rows="2"
+                placeholder="ระบุชื่อยา ปริมาณ และความถี่ในการบริหารยา"
+              ></textarea>
             </div>
           </section>
 
@@ -875,28 +1071,72 @@
 
             <div class="grid-2">
               <div class="field">
-                <label for="emergencyName">ชื่อ <span class="required">*</span></label>
-                <input type="text" class="form-control" id="emergencyName" name="emergencyName" placeholder="ชื่อผู้ติดต่อ" required />
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกชื่อผู้ติดต่อฉุกเฉิน</div>
+                <label for="emergencyName"
+                  >ชื่อ <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="emergencyName"
+                  name="emergencyName"
+                  placeholder="ชื่อผู้ติดต่อ"
+                  required
+                />
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i>
+                  กรุณากรอกชื่อผู้ติดต่อฉุกเฉิน
+                </div>
               </div>
 
               <div class="field">
-                <label for="emergencyRelation">ความสัมพันธ์ <span class="required">*</span></label>
-                <input type="text" class="form-control" id="emergencyRelation" name="emergencyRelation" placeholder="เช่น พ่อ, แม่, ภรรยา" required />
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกความสัมพันธ์</div>
+                <label for="emergencyRelation"
+                  >ความสัมพันธ์ <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="emergencyRelation"
+                  name="emergencyRelation"
+                  placeholder="เช่น พ่อ, แม่, ภรรยา"
+                  required
+                />
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i>
+                  กรุณากรอกความสัมพันธ์
+                </div>
               </div>
             </div>
 
             <div class="grid-2">
               <div class="field">
-                <label for="emergencyPhone">เบอร์โทรศัพท์ <span class="required">*</span></label>
-                <input type="tel" class="form-control" id="emergencyPhone" name="emergencyPhone" placeholder="0XX-XXXXX-XX" pattern="[0-9\-]{12}" required />
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณากรอกเบอร์โทรศัพท์</div>
+                <label for="emergencyPhone"
+                  >เบอร์โทรศัพท์ <span class="required">*</span></label
+                >
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="emergencyPhone"
+                  name="emergencyPhone"
+                  placeholder="0XX-XXXXX-XX"
+                  pattern="[0-9\-]{12}"
+                  required
+                />
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i>
+                  กรุณากรอกเบอร์โทรศัพท์
+                </div>
               </div>
 
               <div class="field">
                 <label for="emergencyPhone2">เบอร์โทรศัพท์สำรอง</label>
-                <input type="tel" class="form-control" id="emergencyPhone2" name="emergencyPhone2" placeholder="0XX-XXXXX-XX" pattern="[0-9\-]{12}" />
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="emergencyPhone2"
+                  name="emergencyPhone2"
+                  placeholder="0XX-XXXXX-XX"
+                  pattern="[0-9\-]{12}"
+                />
               </div>
             </div>
           </section>
@@ -915,8 +1155,12 @@
               <label for="insurance">ประเภทประกันสุขภาพ</label>
               <select class="form-select" id="insurance" name="insurance">
                 <option value="">-- ไม่มีประกันสุขภาพ --</option>
-                <option value="social">สิทธิการรักษาพยาบาลจากสิทธิประกันสังคม</option>
-                <option value="universal">สิทธิการรักษาพยาบาลระดับหมู่บ้าน</option>
+                <option value="social">
+                  สิทธิการรักษาพยาบาลจากสิทธิประกันสังคม
+                </option>
+                <option value="universal">
+                  สิทธิการรักษาพยาบาลระดับหมู่บ้าน
+                </option>
                 <option value="private">ประกันภัยสุขภาพส่วนบุคคล</option>
                 <option value="government">ประกันสุขภาพข้าราชการ</option>
                 <option value="other">อื่น ๆ</option>
@@ -926,12 +1170,23 @@
             <div class="grid-2">
               <div class="field">
                 <label for="insuranceNumber">หมายเลขประกันสุขภาพ</label>
-                <input type="text" class="form-control" id="insuranceNumber" name="insuranceNumber" placeholder="กรุณากรอกหมายเลขประกัน" />
+                <input
+                  type="text"
+                  class="form-control"
+                  id="insuranceNumber"
+                  name="insuranceNumber"
+                  placeholder="กรุณากรอกหมายเลขประกัน"
+                />
               </div>
 
               <div class="field">
                 <label for="insuranceExpiry">วันหมดอายุประกัน</label>
-                <input type="date" class="form-control" id="insuranceExpiry" name="insuranceExpiry" />
+                <input
+                  type="date"
+                  class="form-control"
+                  id="insuranceExpiry"
+                  name="insuranceExpiry"
+                />
               </div>
             </div>
           </section>
@@ -949,23 +1204,53 @@
             <div class="consent">
               <div>
                 <div class="check-pill">
-                  <input class="form-check-input" type="checkbox" id="terms" name="terms" required />
-                  <label for="terms">ข้าพเจ้ายินยอมว่าข้อมูลข้างต้นเป็นความจริงทั้งสิ้น <span class="required">*</span></label>
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="terms"
+                    name="terms"
+                    required
+                  />
+                  <label for="terms"
+                    >ข้าพเจ้ายินยอมว่าข้อมูลข้างต้นเป็นความจริงทั้งสิ้น
+                    <span class="required">*</span></label
+                  >
                 </div>
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณายินยอมเงื่อนไข</div>
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i> กรุณายินยอมเงื่อนไข
+                </div>
               </div>
 
               <div>
                 <div class="check-pill">
-                  <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required />
-                  <label for="privacy">ข้าพเจ้ายินยอมให้ใช้ข้อมูลส่วนบุคคลเพื่อการรักษาพยาบาล <span class="required">*</span></label>
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="privacy"
+                    name="privacy"
+                    required
+                  />
+                  <label for="privacy"
+                    >ข้าพเจ้ายินยอมให้ใช้ข้อมูลส่วนบุคคลเพื่อการรักษาพยาบาล
+                    <span class="required">*</span></label
+                  >
                 </div>
-                <div class="invalid-feedback"><i class="fas fa-circle-exclamation"></i> กรุณายินยอมการใช้ข้อมูลส่วนบุคคล</div>
+                <div class="invalid-feedback">
+                  <i class="fas fa-circle-exclamation"></i>
+                  กรุณายินยอมการใช้ข้อมูลส่วนบุคคล
+                </div>
               </div>
 
               <div class="check-pill">
-                <input class="form-check-input" type="checkbox" id="subscribe" name="subscribe" />
-                <label for="subscribe">ต้องการรับข้อมูลสารสนเทศเกี่ยวกับสุขภาพ</label>
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="subscribe"
+                  name="subscribe"
+                />
+                <label for="subscribe"
+                  >ต้องการรับข้อมูลสารสนเทศเกี่ยวกับสุขภาพ</label
+                >
               </div>
             </div>
           </section>
@@ -1003,7 +1288,10 @@
               event.stopPropagation();
               const firstInvalid = form.querySelector(":invalid");
               if (firstInvalid) {
-                firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+                firstInvalid.scrollIntoView({
+                  behavior: "smooth",
+                  block: "center",
+                });
                 firstInvalid.focus({ preventScroll: true });
               }
             } else {
@@ -1095,7 +1383,10 @@
           const today = new Date();
           let age = today.getFullYear() - birthDate.getFullYear();
           const monthDiff = today.getMonth() - birthDate.getMonth();
-          if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+          if (
+            monthDiff < 0 ||
+            (monthDiff === 0 && today.getDate() < birthDate.getDate())
+          ) {
             age--;
           }
           if (age < 18 || age > 150) {
@@ -1135,7 +1426,9 @@
 
         // ===== Sidebar step navigation (scroll spy) =====
         const stepLinks = Array.from(document.querySelectorAll(".step"));
-        const sections = stepLinks.map((l) => document.getElementById(l.dataset.target));
+        const sections = stepLinks.map((l) =>
+          document.getElementById(l.dataset.target),
+        );
 
         stepLinks.forEach((link) => {
           link.addEventListener("click", function (e) {

@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บันทึกอารมณ์ · Mood Diary</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --brand-50: #ecfeff;
+        --brand-100: #cffafe;
+        --brand-400: #22d3ee;
+        --brand-500: #06b6d4;
+        --brand-600: #0891b2;
+        --brand-700: #0e7490;
+        --accent-500: #94a3b8;
+        --accent-600: #64748b;
+        --ink-900: #0f172a;
+        --ink-700: #334155;
+        --ink-500: #64748b;
+        --ink-400: #94a3b8;
+        --line: #e2e8f0;
+        --surface: #ffffff;
+        --bg: #f1f5f9;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --radius: 18px;
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+        --shadow-md: 0 8px 30px rgba(15, 23, 42, 0.08);
+        --shadow-lg: 0 30px 60px -12px rgba(15, 23, 42, 0.18);
+      }
+
+      * {
+        font-family: "Noto Sans Thai", "Segoe UI", system-ui, sans-serif;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink-900);
+        background:
+          radial-gradient(1100px 600px at 12% -8%, #cffafe 0%, transparent 55%),
+          radial-gradient(900px 600px at 105% 0%, #e0e7ff 0%, transparent 50%),
+          var(--bg);
+        padding: 32px 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      /* ===== Header ===== */
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .header-title {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        background: linear-gradient(120deg, var(--brand-600), var(--brand-500));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header-subtitle {
+        font-size: 15px;
+        color: var(--ink-500);
+        margin: 0;
+      }
+
+      /* ===== Main Layout ===== */
+      .shell {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 24px;
+      }
+
+      /* ===== Sidebar (Today's Mood) ===== */
+      .sidebar {
+        background: linear-gradient(
+          160deg,
+          #0e7490 0%,
+          #0891b2 45%,
+          #64748b 130%
+        );
+        border-radius: 28px;
+        padding: 32px;
+        color: #fff;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+        height: fit-content;
+      }
+
+      .sidebar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            420px 280px at 80% 15%,
+            rgba(255, 255, 255, 0.16),
+            transparent 60%
+          ),
+          radial-gradient(
+            360px 300px at -10% 90%,
+            rgba(255, 255, 255, 0.12),
+            transparent 60%
+          );
+        pointer-events: none;
+      }
+
+      .sidebar-content {
+        position: relative;
+      }
+
+      .sidebar h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 20px;
+        opacity: 0.9;
+      }
+
+      .mood-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .mood-btn {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 14px;
+        padding: 16px 12px;
+        color: #fff;
+        cursor: pointer;
+        font-size: 28px;
+        transition:
+          background 0.25s,
+          border-color 0.25s,
+          transform 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .mood-btn > span:first-child {
+        font-size: 56px;
+        line-height: 1;
+        display: block;
+      }
+
+      .mood-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.35);
+        transform: translateY(-2px);
+      }
+
+      .mood-btn.active {
+        background: rgba(255, 255, 255, 0.28);
+        border-color: #fff;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      .mood-label {
+        font-size: 11px;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+
+      .textarea-mood {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 12px 14px;
+        color: #fff;
+        font-size: 13px;
+        font-family: inherit;
+        resize: vertical;
+        min-height: 80px;
+        transition:
+          background 0.25s,
+          border-color 0.25s;
+        margin-bottom: 14px;
+      }
+
+      .textarea-mood::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .textarea-mood:focus {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: #fff;
+        outline: none;
+      }
+
+      .btn-save {
+        width: 100%;
+        background: #fff;
+        color: var(--brand-700);
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.25s;
+      }
+
+      .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-save:active {
+        transform: translateY(0);
+      }
+
+      /* ===== Main (History) ===== */
+      .main {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .main-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .main-head h4 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .btn-export {
+        background: linear-gradient(120deg, var(--brand-600), var(--brand-500));
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-export:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(6, 182, 212, 0.3);
+      }
+
+      .entries {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-height: 500px;
+        overflow-y: auto;
+        padding-right: 8px;
+      }
+
+      .entries::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .entries::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 8px;
+        border: 2px solid var(--bg);
+      }
+
+      .entry-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+        transition:
+          box-shadow 0.3s,
+          border-color 0.3s;
+      }
+
+      .entry-card:hover {
+        box-shadow: var(--shadow-md);
+        border-color: var(--brand-400);
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .entry-mood {
+        font-size: 24px;
+      }
+
+      .entry-date {
+        font-size: 13px;
+        color: var(--ink-500);
+        font-weight: 500;
+      }
+
+      .entry-text {
+        font-size: 14px;
+        color: var(--ink-700);
+        line-height: 1.6;
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .entry-delete {
+        margin-top: 10px;
+        font-size: 12px;
+      }
+
+      .btn-delete {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 8px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+
+      .btn-delete:hover {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: var(--danger);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--ink-500);
+      }
+
+      .empty-state-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+        opacity: 0.5;
+      }
+
+      .empty-state-text {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* ===== Chart Container ===== */
+      .chart-container {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        max-height: 400px;
+        margin-bottom: 20px;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .entry-card {
+        animation: slideIn 0.3s ease;
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 768px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          height: auto;
+        }
+
+        .header-title {
+          font-size: 24px;
+        }
+
+        .mood-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .mood-btn > span:first-child {
+          font-size: 42px;
+        }
+
+        .entries {
+          max-height: none;
+        }
+
+        .chart-container {
+          max-height: 300px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 20px 16px;
+        }
+
+        .sidebar {
+          padding: 24px;
+        }
+
+        .header-title {
+          font-size: 20px;
+        }
+
+        .mood-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+
+        .mood-btn > span:first-child {
+          font-size: 36px;
+        }
+
+        .mood-btn {
+          padding: 12px 8px;
+          font-size: 24px;
+        }
+
+        .main-head {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .btn-export {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1 class="header-title">บันทึกอารมณ์</h1>
+        <p class="header-subtitle">บันทึกความรู้สึกของคุณแต่ละวัน</p>
+      </div>
+
+      <div class="shell">
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar">
+          <div class="sidebar-content">
+            <h3>วันนี้ของฉัน</h3>
+
+            <div class="mood-grid" id="moodGrid">
+              <button class="mood-btn" data-mood="😊" data-label="ดีใจ">
+                <span>😊</span>
+                <span class="mood-label">ดีใจ</span>
+              </button>
+              <button class="mood-btn" data-mood="😔" data-label="เศร้า">
+                <span>😔</span>
+                <span class="mood-label">เศร้า</span>
+              </button>
+              <button class="mood-btn" data-mood="😤" data-label="โมโห">
+                <span>😤</span>
+                <span class="mood-label">โมโห</span>
+              </button>
+              <button class="mood-btn" data-mood="😴" data-label="เหนื่อย">
+                <span>😴</span>
+                <span class="mood-label">เหนื่อย</span>
+              </button>
+              <button class="mood-btn" data-mood="😨" data-label="ตกใจ">
+                <span>😨</span>
+                <span class="mood-label">ตกใจ</span>
+              </button>
+              <button class="mood-btn" data-mood="😍" data-label="มีความสุข">
+                <span>😍</span>
+                <span class="mood-label">มีความสุข</span>
+              </button>
+            </div>
+
+            <textarea
+              class="textarea-mood"
+              id="moodNote"
+              placeholder="เขียนความรู้สึกของคุณที่นี่..."
+            ></textarea>
+
+            <button class="btn-save" id="saveBtn">
+              <i class="fas fa-heart"></i> บันทึกวันนี้
+            </button>
+          </div>
+        </aside>
+
+        <!-- ===== Main (History) ===== -->
+        <main class="main">
+          <div class="main-head">
+            <h4>สถิติและประวัติ</h4>
+            <button class="btn-export" id="exportBtn">
+              <i class="fas fa-download"></i> ดาวน์โหลด
+            </button>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="moodChart"></canvas>
+          </div>
+
+          <div class="main-head" style="margin-top: 28px">
+            <h4>ประวัติการบันทึก</h4>
+          </div>
+
+          <div class="entries" id="entriesList">
+            <div class="empty-state">
+              <div class="empty-state-icon">📝</div>
+              <p class="empty-state-text">
+                ยังไม่มีการบันทึก เริ่มต้นบันทึกอารมณ์ของคุณกันเลย!
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const moodGrid = document.getElementById("moodGrid");
+      const moodNote = document.getElementById("moodNote");
+      const saveBtn = document.getElementById("saveBtn");
+      const entriesList = document.getElementById("entriesList");
+      const exportBtn = document.getElementById("exportBtn");
+
+      let selectedMood = null;
+      const STORAGE_KEY = "moodDiaryEntries";
+
+      // ===== Mood Selection =====
+      moodGrid.addEventListener("click", function (e) {
+        const btn = e.target.closest(".mood-btn");
+        if (!btn) return;
+
+        document
+          .querySelectorAll(".mood-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMood = btn.dataset.mood;
+      });
+
+      // ===== Save Entry =====
+      saveBtn.addEventListener("click", function () {
+        if (!selectedMood) {
+          alert("กรุณาเลือกอารมณ์ของคุณ");
+          return;
+        }
+
+        const entries = getEntries();
+        const today = new Date().toISOString().split("T")[0];
+        const text = moodNote.value.trim();
+
+        const entry = {
+          id: Date.now(),
+          date: today,
+          mood: selectedMood,
+          text: text,
+          timestamp: new Date().toLocaleString("th-TH"),
+        };
+
+        entries.unshift(entry);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+
+        // Reset form
+        selectedMood = null;
+        moodNote.value = "";
+        document
+          .querySelectorAll(".mood-btn")
+          .forEach((b) => b.classList.remove("active"));
+
+        renderEntries();
+        updateRadarChart();
+        showMessage("บันทึกสำเร็จ! 🎉");
+      });
+
+      // ===== Get Entries =====
+      function getEntries() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      }
+
+      // ===== Render Entries =====
+      function renderEntries() {
+        const entries = getEntries();
+
+        if (entries.length === 0) {
+          entriesList.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">📝</div>
+              <p class="empty-state-text">ยังไม่มีการบันทึก เริ่มต้นบันทึกอารมณ์ของคุณกันเลย!</p>
+            </div>
+          `;
+          return;
+        }
+
+        entriesList.innerHTML = entries
+          .map(
+            (entry) => `
+          <div class="entry-card">
+            <div class="entry-head">
+              <span class="entry-mood">${entry.mood}</span>
+              <span class="entry-date">${entry.timestamp}</span>
+            </div>
+            ${entry.text ? `<p class="entry-text">${escapeHtml(entry.text)}</p>` : ""}
+            <div class="entry-delete">
+              <button class="btn-delete" data-id="${entry.id}">
+                <i class="fas fa-trash"></i> ลบ
+              </button>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+
+        // Attach delete handlers
+        document.querySelectorAll(".btn-delete").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            deleteEntry(parseInt(this.dataset.id));
+          });
+        });
+
+        updateRadarChart();
+      }
+
+      // ===== Radar Chart =====
+      let radarChart = null;
+
+      function updateRadarChart() {
+        const entries = getEntries();
+        const moodCounts = {
+          "😊": 0,
+          "😔": 0,
+          "😤": 0,
+          "😴": 0,
+          "😨": 0,
+          "😍": 0,
+        };
+
+        entries.forEach((entry) => {
+          if (moodCounts.hasOwnProperty(entry.mood)) {
+            moodCounts[entry.mood]++;
+          }
+        });
+
+        const ctx = document.getElementById("moodChart");
+        if (!ctx) return;
+
+        if (radarChart) {
+          radarChart.destroy();
+        }
+
+        radarChart = new Chart(ctx, {
+          type: "radar",
+          data: {
+            labels: [
+              "ดีใจ 😊",
+              "เศร้า 😔",
+              "โมโห 😤",
+              "เหนื่อย 😴",
+              "ตกใจ 😨",
+              "มีความสุข 😍",
+            ],
+            datasets: [
+              {
+                label: "จำนวนครั้ง",
+                data: [
+                  moodCounts["😊"],
+                  moodCounts["😔"],
+                  moodCounts["😤"],
+                  moodCounts["😴"],
+                  moodCounts["😨"],
+                  moodCounts["😍"],
+                ],
+                fill: true,
+                backgroundColor: "rgba(6, 182, 212, 0.15)",
+                borderColor: "rgba(6, 182, 212, 0.8)",
+                borderWidth: 2,
+                pointBackgroundColor: "rgba(6, 182, 212, 0.8)",
+                pointBorderColor: "#fff",
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+              legend: {
+                display: true,
+                labels: {
+                  font: {
+                    family: "'Noto Sans Thai', sans-serif",
+                    size: 12,
+                  },
+                  color: "rgba(15, 23, 42, 0.7)",
+                },
+              },
+            },
+            scales: {
+              r: {
+                beginAtZero: true,
+                ticks: {
+                  font: {
+                    family: "'Noto Sans Thai', sans-serif",
+                    size: 11,
+                  },
+                  color: "rgba(15, 23, 42, 0.5)",
+                },
+                grid: {
+                  color: "rgba(15, 23, 42, 0.1)",
+                },
+                pointLabels: {
+                  font: {
+                    family: "'Noto Sans Thai', sans-serif",
+                    size: 12,
+                    weight: "600",
+                  },
+                  color: "rgba(15, 23, 42, 0.8)",
+                },
+              },
+            },
+          },
+        });
+      }
+
+      // ===== Delete Entry =====
+      function deleteEntry(id) {
+        if (!confirm("ต้องการลบการบันทึกนี้หรือไม่?")) return;
+
+        const entries = getEntries().filter((e) => e.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        renderEntries();
+        updateRadarChart();
+        showMessage("ลบสำเร็จ");
+      }
+
+      // ===== Export to Text File =====
+      exportBtn.addEventListener("click", function () {
+        const entries = getEntries();
+
+        if (entries.length === 0) {
+          alert("ไม่มีข้อมูลให้ดาวน์โหลด");
+          return;
+        }
+
+        let content = "บันทึกอารมณ์ - Mood Diary\n";
+        content += "=".repeat(50) + "\n\n";
+
+        entries.forEach((entry) => {
+          content += `วันที่: ${entry.timestamp}\n`;
+          content += `อารมณ์: ${entry.mood}\n`;
+          if (entry.text) {
+            content += `หมายเหตุ: ${entry.text}\n`;
+          }
+          content += "-".repeat(50) + "\n\n";
+        });
+
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `mood-diary-${new Date().toISOString().split("T")[0]}.txt`;
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // ===== Utility Functions =====
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function showMessage(msg) {
+        const originalText = saveBtn.innerHTML;
+        saveBtn.innerHTML = `<i class="fas fa-check"></i> ${msg}`;
+        saveBtn.style.background = "rgba(16, 185, 129, 0.8)";
+        setTimeout(() => {
+          saveBtn.innerHTML = originalText;
+          saveBtn.style.background = "#fff";
+        }, 2000);
+      }
+
+      // ===== Initialize =====
+      renderEntries();
+      updateRadarChart();
+    </script>
+  </body>
+</html>

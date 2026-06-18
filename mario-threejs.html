@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mini Mario — Three.js</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      canvas {
+        display: block;
+      }
+      #ui {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        z-index: 10;
+      }
+      #instructions {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <div id="instructions">
+        <strong>Mini Mario (Three.js)</strong><br />
+        Move: A / D or ← / → — Jump: Space — Restart: R
+      </div>
+    </div>
+    <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+    <script>
+      // Basic Three.js platformer: player is a box that can run and jump.
+      let scene, camera, renderer, clock;
+      let player,
+        obstacles = [];
+      let keys = {};
+      const GRAVITY = -40; // units/s^2
+      const MOVE_SPEED = 8; // units/s
+      const JUMP_V = 13; // initial jump velocity
+
+      init();
+      animate();
+
+      function init() {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x87ceeb);
+
+        camera = new THREE.PerspectiveCamera(
+          60,
+          innerWidth / innerHeight,
+          0.1,
+          1000,
+        );
+        camera.position.set(0, 6, 12);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(innerWidth, innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1.0);
+        hemi.position.set(0, 50, 0);
+        scene.add(hemi);
+
+        const dir = new THREE.DirectionalLight(0xffffff, 0.6);
+        dir.position.set(-5, 10, 5);
+        scene.add(dir);
+
+        // Ground
+        const groundMat = new THREE.MeshStandardMaterial({ color: 0x228b22 });
+        const groundGeo = new THREE.BoxGeometry(200, 1, 20);
+        const ground = new THREE.Mesh(groundGeo, groundMat);
+        ground.position.set(50, -0.5, 0);
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // Player
+        const pMat = new THREE.MeshStandardMaterial({ color: 0xff0000 });
+        const pGeo = new THREE.BoxGeometry(1, 2, 1);
+        player = new THREE.Mesh(pGeo, pMat);
+        player.position.set(0, 1, 0);
+        player.userData.velocity = new THREE.Vector3(0, 0, 0);
+        scene.add(player);
+
+        // Simple obstacles / platforms
+        addPlatform(5, 1, 4, 0); // small platform
+        addPlatform(14, 2, 4, 0.5);
+        addPlatform(25, 1.5, 6, -0.5);
+        addPlatform(36, 3, 4, 0);
+        addPlatform(48, 1, 8, 0);
+
+        // Camera follow helper
+        clock = new THREE.Clock();
+
+        window.addEventListener("resize", onResize);
+        window.addEventListener("keydown", (e) => {
+          keys[e.code] = true;
+          if (e.code === "KeyR") resetPlayer();
+        });
+        window.addEventListener("keyup", (e) => {
+          keys[e.code] = false;
+        });
+      }
+
+      function addPlatform(x, y, w, offsetZ) {
+        const mat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b });
+        const geo = new THREE.BoxGeometry(w, 0.6, 6);
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y - 0.3, offsetZ);
+        m.userData.isPlatform = true;
+        scene.add(m);
+        obstacles.push(m);
+      }
+
+      function onResize() {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth, innerHeight);
+      }
+
+      function physics(dt) {
+        // Horizontal input
+        let move = 0;
+        if (keys["KeyA"] || keys["ArrowLeft"]) move -= 1;
+        if (keys["KeyD"] || keys["ArrowRight"]) move += 1;
+
+        player.userData.velocity.x = MOVE_SPEED * move;
+
+        // Jump
+        const onGround = checkGround();
+        if ((keys["Space"] || keys["ArrowUp"]) && onGround) {
+          player.userData.velocity.y = JUMP_V;
+        }
+
+        // Gravity
+        player.userData.velocity.y += GRAVITY * dt;
+
+        // Integrate
+        player.position.x += player.userData.velocity.x * dt;
+        player.position.y += player.userData.velocity.y * dt;
+
+        // Collision with ground plane at y=0 (but we have platforms)
+        let grounded = false;
+        for (const obs of obstacles) {
+          const pMin = new THREE.Vector3();
+          const pMax = new THREE.Vector3();
+          const oMin = new THREE.Vector3();
+          const oMax = new THREE.Vector3();
+
+          // Player AABB
+          pMin.set(
+            player.position.x - 0.5,
+            player.position.y - 1,
+            player.position.z - 0.5,
+          );
+          pMax.set(
+            player.position.x + 0.5,
+            player.position.y + 1,
+            player.position.z + 0.5,
+          );
+
+          // Obstacle AABB
+          const box = new THREE.Box3().setFromObject(obs);
+          oMin.copy(box.min);
+          oMax.copy(box.max);
+
+          // Simple AABB overlap test
+          const overlapX = pMax.x > oMin.x && pMin.x < oMax.x;
+          const overlapZ = pMax.z > oMin.z && pMin.z < oMax.z;
+          const landing =
+            player.userData.velocity.y <= 0 &&
+            pMin.y <= oMax.y &&
+            pMax.y > oMax.y - 0.5;
+
+          if (overlapX && overlapZ && landing) {
+            // land on top
+            player.position.y = oMax.y + 1; // player half-height 1
+            player.userData.velocity.y = 0;
+            grounded = true;
+          }
+        }
+
+        // Ground plane under world: y = 0
+        if (player.position.y <= 1) {
+          player.position.y = 1;
+          player.userData.velocity.y = 0;
+          grounded = true;
+        }
+
+        // small friction
+        if (grounded) {
+          player.userData.velocity.x *= 0.9;
+        }
+
+        // Prevent falling off too far
+        if (player.position.y < -20) resetPlayer();
+      }
+
+      function checkGround() {
+        // very small check: velocity.y <= 0 and y <= 1 + epsilon or on platform
+        if (player.position.y <= 1.01) return true;
+        for (const obs of obstacles) {
+          const box = new THREE.Box3().setFromObject(obs);
+          if (
+            player.position.x > box.min.x - 0.6 &&
+            player.position.x < box.max.x + 0.6
+          ) {
+            const groundY = box.max.y + 1;
+            if (Math.abs(player.position.y - groundY) < 0.11) return true;
+          }
+        }
+        return false;
+      }
+
+      function resetPlayer() {
+        player.position.set(0, 1, 0);
+        player.userData.velocity.set(0, 0, 0);
+        camera.position.set(0, 6, 12);
+      }
+
+      function animate() {
+        const dt = Math.min(0.05, clock.getDelta());
+        physics(dt);
+
+        // Camera follow: follow player's x and slight lerp
+        const targetX = player.position.x + 6;
+        camera.position.x += (targetX - camera.position.x) * 0.08;
+        camera.position.y += (player.position.y + 5 - camera.position.y) * 0.08;
+        camera.lookAt(player.position.x + 6, player.position.y + 1, 0);
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+    </script>
+  </body>
+</html>
