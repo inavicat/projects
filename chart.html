@@ -211,6 +211,40 @@
         font-variant-numeric: tabular-nums;
       }
 
+      /* Axis labels overlay */
+      .axis-labels {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 6;
+      }
+
+      .axis-labels .y-tick {
+        position: absolute;
+        left: 8px;
+        transform: translateY(-50%);
+        background: rgba(10,14,20,0.7);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .axis-labels .x-tick {
+        position: absolute;
+        bottom: 8px;
+        transform: translateX(-50%);
+        background: rgba(10,14,20,0.7);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 4px 6px;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
       .hint {
         top: 50%;
         left: 50%;
@@ -311,6 +345,7 @@
       <div class="price-panel">
         <div class="current-price" id="current-price">—</div>
         <div class="change" id="change-pct">—</div>
+        <button id="currency-toggle" style="margin-left:0.6rem;padding:0.28rem 0.5rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);border-radius:8px;cursor:pointer;font-size:0.78rem;pointer-events:auto">THB</button>
       </div>
     </header>
 
@@ -350,6 +385,12 @@
     <div class="hud tooltip" id="tooltip">
       <div class="time" id="tip-time">—</div>
       <div class="price" id="tip-price">—</div>
+    </div>
+
+    <!-- Axis labels overlay (Y = price, X = time) -->
+    <div class="hud axis-labels" id="axis-labels">
+      <div id="y-ticks" aria-hidden="true"></div>
+      <div id="x-ticks" aria-hidden="true"></div>
     </div>
 
     <script type="importmap">
@@ -401,6 +442,53 @@
       });
       dateLabel.textContent = todayStr;
 
+    // Currency support (USD / THB)
+    let currency = 'THB';
+    const currencyToggle = document.getElementById('currency-toggle');
+    let conversionFactor = 35; // fallback USD -> THB
+    const titleH1 = document.querySelector('header h1');
+    if (titleH1) titleH1.textContent = `Bitcoin (BTC/${currency})`;
+
+    const fmtTHB = (n) =>
+      n.toLocaleString('th-TH', { style: 'currency', currency: 'THB', maximumFractionDigits: 0 });
+
+    async function fetchConversionFactor() {
+      try {
+        const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,thb');
+        if (!r.ok) throw new Error('rate');
+        const j = await r.json();
+        const usd = j?.bitcoin?.usd;
+        const thb = j?.bitcoin?.thb;
+        if (usd && thb) {
+          conversionFactor = thb / usd;
+          // update UI if conversion changed
+          updateDisplayedPrices();
+        }
+      } catch (e) {
+        console.warn('Conversion fetch failed, using fallback', e);
+      }
+    }
+
+    fetchConversionFactor();
+
+    function formatPriceByCurrency(n) {
+      return currency === 'USD' ? fmt(n) : fmtTHB(n * conversionFactor);
+    }
+
+    currencyToggle?.addEventListener('click', () => {
+      currency = currency === 'USD' ? 'THB' : 'USD';
+      currencyToggle.textContent = currency;
+      updateDisplayedPrices();
+    });
+
+    function updateDisplayedPrices() {
+      currentPriceEl.textContent = formatPriceByCurrency(close);
+      document.getElementById('stat-high').textContent = formatPriceByCurrency(high);
+      document.getElementById('stat-low').textContent = formatPriceByCurrency(low);
+      document.getElementById('stat-open').textContent = formatPriceByCurrency(open);
+      if (titleH1) titleH1.textContent = `Bitcoin (BTC/${currency})`;
+    }
+
       /* ── Fetch today's BTC prices ── */
       async function fetchBitcoinToday() {
         const url =
@@ -442,13 +530,13 @@
       const changePct = ((close - open) / open) * 100;
       isUp = changePct >= 0;
 
-      currentPriceEl.textContent = fmt(close);
+      currentPriceEl.textContent = formatPriceByCurrency(close);
       changePctEl.textContent = `${isUp ? "+" : ""}${changePct.toFixed(2)}% today`;
       changePctEl.className = `change ${isUp ? "up" : "down"}`;
 
-      document.getElementById("stat-high").textContent = fmt(high);
-      document.getElementById("stat-low").textContent = fmt(low);
-      document.getElementById("stat-open").textContent = fmt(open);
+      document.getElementById("stat-high").textContent = formatPriceByCurrency(high);
+      document.getElementById("stat-low").textContent = formatPriceByCurrency(low);
+      document.getElementById("stat-open").textContent = formatPriceByCurrency(open);
       document.getElementById("stat-points").textContent = priceData.length;
 
       /* ── Three.js ── */
@@ -511,6 +599,71 @@
       }));
 
       const lineColor = isUp ? UP_COLOR : DOWN_COLOR;
+
+      // Axis labels overlay: create tick elements and updater
+      const yTicksContainer = document.getElementById('y-ticks');
+      const xTicksContainer = document.getElementById('x-ticks');
+      const yTickCount = 5;
+      const xTickCount = 6;
+      const yTickEls = [];
+      const xTickEls = [];
+
+      function createAxisTicks() {
+        if (!yTicksContainer || !xTicksContainer) return;
+        yTicksContainer.innerHTML = '';
+        xTicksContainer.innerHTML = '';
+        for (let i = 0; i < yTickCount; i++) {
+          const el = document.createElement('div');
+          el.className = 'y-tick';
+          yTicksContainer.appendChild(el);
+          yTickEls.push(el);
+        }
+        for (let i = 0; i < xTickCount; i++) {
+          const el = document.createElement('div');
+          el.className = 'x-tick';
+          xTicksContainer.appendChild(el);
+          xTickEls.push(el);
+        }
+      }
+
+      createAxisTicks();
+
+      const projVector = new THREE.Vector3();
+      function updateAxisLabels() {
+        if (!yTicksContainer || !xTicksContainer) return;
+        // Y ticks (price labels) — top = max, bottom = min
+        for (let i = 0; i < yTickCount; i++) {
+          const frac = i / (yTickCount - 1);
+          const priceVal = minP + (1 - frac) * range;
+          const wy = ((priceVal - minP) / range) * heightScale + 0.5;
+          const wx = -width / 2 - 0.6;
+          projVector.set(wx, wy, 0).project(camera);
+          const sx = (projVector.x * 0.5 + 0.5) * window.innerWidth;
+          const sy = (-projVector.y * 0.5 + 0.5) * window.innerHeight;
+          const el = yTickEls[i];
+          if (!el) continue;
+          el.style.left = `${sx}px`;
+          el.style.top = `${sy}px`;
+          el.textContent = formatPriceByCurrency(priceVal);
+        }
+
+        // X ticks (time labels)
+        for (let k = 0; k < xTickCount; k++) {
+          const idx = Math.round((k * (normalized.length - 1)) / (xTickCount - 1));
+          const p = normalized[idx];
+          if (!p) continue;
+          const wx = p.x;
+          const wy = 0.12; // slightly above floor
+          projVector.set(wx, wy, 0).project(camera);
+          const sx = (projVector.x * 0.5 + 0.5) * window.innerWidth;
+          const sy = (-projVector.y * 0.5 + 0.5) * window.innerHeight;
+          const el = xTickEls[k];
+          if (!el) continue;
+          el.style.left = `${sx}px`;
+          el.style.top = `${sy}px`;
+          el.textContent = fmtTime(p.ts);
+        }
+      }
 
       // Main price line
       const linePoints = normalized.map(
@@ -661,7 +814,7 @@
             hoveredBar = bar;
             bar.material.emissiveIntensity = 0.6;
             tipTime.textContent = fmtTime(bar.userData.ts);
-            tipPrice.textContent = fmt(bar.userData.price);
+            tipPrice.textContent = formatPriceByCurrency(bar.userData.price);
             tooltip.classList.add("visible");
           }
         } else {
@@ -720,6 +873,7 @@
         });
 
         controls.update();
+        updateAxisLabels();
         renderer.render(scene, camera);
       }
 
