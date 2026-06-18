@@ -57,9 +57,9 @@
     <!-- ========== HEADER ========== -->
     <div class="section-header">
       <div class="container">
-        <h1 class="display-3 fw-bold">🎓 Bootstrap Learning Hub</h1>
-        <p class="lead mb-5">
-          เรียนรู้ Bootstrap 5 สรุปง่ายๆ
+        <h1 class="display-4 fw-bold">🎓 Bootstrap Learning Hub</h1>
+        <p class="lead mb-0">
+          เรียนรู้ Bootstrap 5
         </p>
       </div>
     </div>
@@ -1975,7 +1975,448 @@ class="d-flex flex-column flex-lg-row gap-3"
         </div>
       </section>
 
-      <!-- ========== 5. BEST PRACTICES ========== -->
+      <!-- ========== 5. FORMS - COMPLETE GUIDE ========== -->
+      <section>
+        <h2 class="section-title">📋 Forms - Complete Guide</h2>
+        <p class="text-muted mb-3">
+          Bootstrap 5 ช่วยสร้างฟอร์มที่สวยงาม ใช้งานง่าย และรองรับ validation
+        </p>
+
+        <!-- 1. Basic Form Controls -->
+        <div class="subsection">
+          <h4>1. Basic Form Controls (ช่องกรอกพื้นฐาน)</h4>
+          <p class="text-muted">
+            ใช้ <code>form-control</code> กับ input, textarea และ
+            <code>form-label</code> สำหรับ label
+          </p>
+
+          <div class="code-example">
+&lt;div class="mb-3"&gt;
+  &lt;label for="email" class="form-label"&gt;Email address&lt;/label&gt;
+  &lt;input type="email" class="form-control" id="email" placeholder="name@example.com"&gt;
+&lt;/div&gt;
+&lt;div class="mb-3"&gt;
+  &lt;label for="message" class="form-label"&gt;Message&lt;/label&gt;
+  &lt;textarea class="form-control" id="message" rows="3"&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+          </div>
+
+          <form class="mb-0" style="max-width: 480px;">
+            <div class="mb-3">
+              <label for="demo-email" class="form-label">Email address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="demo-email"
+                placeholder="name@example.com"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="demo-password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="demo-password"
+                placeholder="Enter password"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="demo-message" class="form-label">Message</label>
+              <textarea
+                class="form-control"
+                id="demo-message"
+                rows="3"
+                placeholder="Your message here..."
+              ></textarea>
+            </div>
+          </form>
+        </div>
+
+        <!-- 2. Form Sizes -->
+        <div class="subsection">
+          <h4>2. Form Sizes (ขนาดช่องกรอก)</h4>
+          <p class="text-muted">
+            ใช้ <code>form-control-lg</code> และ <code>form-control-sm</code>
+          </p>
+
+          <div class="code-example">
+&lt;input class="form-control form-control-lg" type="text" placeholder="Large"&gt;
+&lt;input class="form-control" type="text" placeholder="Default"&gt;
+&lt;input class="form-control form-control-sm" type="text" placeholder="Small"&gt;
+          </div>
+
+          <div style="max-width: 480px;">
+            <input
+              class="form-control form-control-lg mb-2"
+              type="text"
+              placeholder="Large input"
+            />
+            <input
+              class="form-control mb-2"
+              type="text"
+              placeholder="Default input"
+            />
+            <input
+              class="form-control form-control-sm"
+              type="text"
+              placeholder="Small input"
+            />
+          </div>
+        </div>
+
+        <!-- 3. Floating Labels -->
+        <div class="subsection">
+          <h4>3. Floating Labels (Label ลอย)</h4>
+          <p class="text-muted">
+            Label จะลอยขึ้นเมื่อ focus หรือมีค่า — ใช้
+            <code>form-floating</code>
+          </p>
+
+          <div class="code-example">
+&lt;div class="form-floating mb-3"&gt;
+  &lt;input type="email" class="form-control" id="floatingInput" placeholder="name@example.com"&gt;
+  &lt;label for="floatingInput"&gt;Email address&lt;/label&gt;
+&lt;/div&gt;
+          </div>
+
+          <div style="max-width: 480px;">
+            <div class="form-floating mb-3">
+              <input
+                type="email"
+                class="form-control"
+                id="floatingEmail"
+                placeholder="name@example.com"
+              />
+              <label for="floatingEmail">Email address</label>
+            </div>
+            <div class="form-floating">
+              <input
+                type="password"
+                class="form-control"
+                id="floatingPassword"
+                placeholder="Password"
+              />
+              <label for="floatingPassword">Password</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Select, Checkbox & Radio -->
+        <div class="subsection">
+          <h4>4. Select, Checkbox &amp; Radio</h4>
+          <p class="text-muted">องค์ประกอบฟอร์มอื่นๆ ที่ Bootstrap รองรับ</p>
+
+          <div class="code-example">
+&lt;select class="form-select"&gt;...&lt;/select&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="checkbox" id="check1"&gt;
+  &lt;label class="form-check-label" for="check1"&gt;Checkbox&lt;/label&gt;
+&lt;/div&gt;
+          </div>
+
+          <div style="max-width: 480px;">
+            <div class="mb-3">
+              <label for="demo-select" class="form-label">Country</label>
+              <select class="form-select" id="demo-select">
+                <option selected>Choose...</option>
+                <option value="th">Thailand</option>
+                <option value="us">United States</option>
+                <option value="jp">Japan</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="demo-check1"
+                  checked
+                />
+                <label class="form-check-label" for="demo-check1">
+                  I agree to the terms
+                </label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="demo-check2"
+                />
+                <label class="form-check-label" for="demo-check2">
+                  Subscribe to newsletter
+                </label>
+              </div>
+            </div>
+            <fieldset>
+              <legend class="form-label fs-6">Gender</legend>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="demo-gender"
+                  id="demo-male"
+                  checked
+                />
+                <label class="form-check-label" for="demo-male">Male</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="demo-gender"
+                  id="demo-female"
+                />
+                <label class="form-check-label" for="demo-female">Female</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- 5. Input Groups -->
+        <div class="subsection">
+          <h4>5. Input Groups (ช่องกรอกพร้อม addon)</h4>
+          <p class="text-muted">
+            ใช้ <code>input-group</code> เพื่อเพิ่ม text, button หรือ icon
+            ข้างช่องกรอก
+          </p>
+
+          <div class="code-example">
+&lt;div class="input-group mb-3"&gt;
+  &lt;span class="input-group-text"&gt;@&lt;/span&gt;
+  &lt;input type="text" class="form-control" placeholder="Username"&gt;
+&lt;/div&gt;
+          </div>
+
+          <div style="max-width: 480px;">
+            <div class="input-group mb-3">
+              <span class="input-group-text">@</span>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Username"
+              />
+            </div>
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Recipient's username"
+              />
+              <span class="input-group-text">@example.com</span>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text">฿</span>
+              <input type="text" class="form-control" placeholder="Amount" />
+              <span class="input-group-text">.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Validation States -->
+        <div class="subsection">
+          <h4>6. Validation States (สถานะ validation)</h4>
+          <p class="text-muted">
+            ใช้ <code>is-valid</code> และ <code>is-invalid</code> พร้อม
+            <code>valid-feedback</code> / <code>invalid-feedback</code>
+          </p>
+
+          <div class="code-example">
+&lt;input class="form-control is-valid" type="text"&gt;
+&lt;div class="valid-feedback"&gt;Looks good!&lt;/div&gt;
+
+&lt;input class="form-control is-invalid" type="text"&gt;
+&lt;div class="invalid-feedback"&gt;Please provide a valid value.&lt;/div&gt;
+          </div>
+
+          <div style="max-width: 480px;">
+            <div class="mb-3">
+              <label for="valid-input" class="form-label">Valid input</label>
+              <input
+                type="text"
+                class="form-control is-valid"
+                id="valid-input"
+                value="john@example.com"
+              />
+              <div class="valid-feedback">Looks good!</div>
+            </div>
+            <div class="mb-0">
+              <label for="invalid-input" class="form-label">Invalid input</label>
+              <input
+                type="text"
+                class="form-control is-invalid"
+                id="invalid-input"
+              />
+              <div class="invalid-feedback">
+                Please provide a valid email address.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Complete Contact Form -->
+        <div class="subsection">
+          <h4>7. Complete Contact Form (ตัวอย่างฟอร์มสมบูรณ์)</h4>
+          <p class="text-muted">
+            รวมองค์ประกอบทั้งหมดเป็นฟอร์มติดต่อ — ดูตัวอย่างเต็มได้ที่
+            <a href="register.html">register.html</a>
+          </p>
+
+          <div class="code-example">
+&lt;form class="row g-3"&gt;
+  &lt;div class="col-md-6"&gt;
+    &lt;label class="form-label"&gt;First name&lt;/label&gt;
+    &lt;input type="text" class="form-control" required&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-6"&gt;
+    &lt;label class="form-label"&gt;Last name&lt;/label&gt;
+    &lt;input type="text" class="form-control" required&gt;
+  &lt;/div&gt;
+  &lt;div class="col-12"&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+          </div>
+
+          <form class="row g-3" style="max-width: 640px;">
+            <div class="col-md-6">
+              <label for="contact-first" class="form-label">First name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="contact-first"
+                placeholder="John"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="contact-last" class="form-label">Last name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="contact-last"
+                placeholder="Doe"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label for="contact-email" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="contact-email"
+                placeholder="john@example.com"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <select class="form-select" id="contact-subject">
+                <option selected>Choose...</option>
+                <option>General Inquiry</option>
+                <option>Support</option>
+                <option>Feedback</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="contact-phone" class="form-label">Phone</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="contact-phone"
+                placeholder="081-234-5678"
+              />
+            </div>
+            <div class="col-12">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea
+                class="form-control"
+                id="contact-message"
+                rows="4"
+                placeholder="How can we help you?"
+              ></textarea>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="contact-agree"
+                  required
+                />
+                <label class="form-check-label" for="contact-agree">
+                  I agree to the privacy policy
+                </label>
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">Submit</button>
+              <button type="reset" class="btn btn-outline-secondary ms-2">
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 8. Quick Reference -->
+        <div class="subsection">
+          <h4>8. Form Classes Quick Reference</h4>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+              <thead class="table-primary">
+                <tr>
+                  <th>Property</th>
+                  <th>Classes</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Input</strong></td>
+                  <td>form-control</td>
+                  <td>class="form-control"</td>
+                </tr>
+                <tr>
+                  <td><strong>Label</strong></td>
+                  <td>form-label</td>
+                  <td>class="form-label"</td>
+                </tr>
+                <tr>
+                  <td><strong>Select</strong></td>
+                  <td>form-select</td>
+                  <td>class="form-select"</td>
+                </tr>
+                <tr>
+                  <td><strong>Checkbox / Radio</strong></td>
+                  <td>form-check, form-check-input, form-check-label</td>
+                  <td>class="form-check-input"</td>
+                </tr>
+                <tr>
+                  <td><strong>Floating label</strong></td>
+                  <td>form-floating</td>
+                  <td>class="form-floating"</td>
+                </tr>
+                <tr>
+                  <td><strong>Input group</strong></td>
+                  <td>input-group, input-group-text</td>
+                  <td>class="input-group"</td>
+                </tr>
+                <tr>
+                  <td><strong>Size</strong></td>
+                  <td>form-control-lg, form-control-sm</td>
+                  <td>class="form-control form-control-lg"</td>
+                </tr>
+                <tr>
+                  <td><strong>Validation</strong></td>
+                  <td>is-valid, is-invalid, valid-feedback, invalid-feedback</td>
+                  <td>class="form-control is-valid"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 6. BEST PRACTICES ========== -->
       <section>
         <h2 class="section-title">💡 Best Practices</h2>
 
@@ -2007,10 +2448,6 @@ class="d-flex flex-column flex-lg-row gap-3"
           </div>
         </div>
       </section>
-
-<!-- ฺButton -->
-
-
 
     <!-- ========== FOOTER ========== -->
     <footer class="bg-dark text-white py-4 mt-5">
