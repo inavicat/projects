@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitcoin Today — Three.js Chart</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0a0e14;
+        --panel: rgba(15, 20, 28, 0.88);
+        --border: #1e2a3a;
+        --text: #e8edf4;
+        --muted: #7a8a9e;
+        --btc: #f7931a;
+        --up: #22c55e;
+        --down: #ef4444;
+      }
+
+      body {
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+          Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      #canvas-container {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+      }
+
+      #vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 50% 40%,
+          transparent 40%,
+          rgba(5, 8, 12, 0.65) 100%
+        );
+      }
+
+      .hud {
+        position: fixed;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .hud > * {
+        pointer-events: auto;
+      }
+
+      header {
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 1.25rem 1.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(
+          180deg,
+          rgba(10, 14, 20, 0.95) 0%,
+          transparent 100%
+        );
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btc-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--btc);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(247, 147, 26, 0.45);
+      }
+
+      header h1 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      header span {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--muted);
+        font-weight: 400;
+        margin-top: 0.1rem;
+      }
+
+      .price-panel {
+        text-align: right;
+      }
+
+      .current-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .change {
+        font-size: 0.85rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .change.up {
+        color: var(--up);
+      }
+
+      .change.down {
+        color: var(--down);
+      }
+
+      .stats-card {
+        bottom: 1.5rem;
+        left: 1.5rem;
+        width: min(320px, calc(100vw - 2rem));
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.1rem 1.25rem;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      }
+
+      .stats-card h2 {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+      }
+
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.35rem 0;
+        font-size: 0.88rem;
+        border-bottom: 1px solid rgba(30, 42, 58, 0.6);
+      }
+
+      .stat-row:last-child {
+        border-bottom: none;
+      }
+
+      .stat-row .label {
+        color: var(--muted);
+      }
+
+      .stat-row .value {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tooltip {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+        backdrop-filter: blur(12px);
+        min-width: 160px;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .tooltip.visible {
+        opacity: 1;
+      }
+
+      .tooltip .time {
+        font-size: 0.75rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .tooltip .price {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--btc);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hint {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 0.75rem;
+        color: #3d4f63;
+        pointer-events: none;
+        transition: opacity 1s ease 2s;
+      }
+
+      .hint.visible {
+        opacity: 1;
+      }
+
+      .loader {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .loader.hidden {
+        display: none;
+      }
+
+      .spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--border);
+        border-top-color: var(--btc);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 0 auto 0.75rem;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loader p {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .error-banner {
+        top: 4.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        color: #fca5a5;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        display: none;
+      }
+
+      .error-banner.show {
+        display: block;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+        .price-panel {
+          text-align: left;
+        }
+        .stats-card {
+          left: 1rem;
+          bottom: 1rem;
+        }
+        .tooltip {
+          right: 1rem;
+          bottom: auto;
+          top: 7rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+    <div id="vignette"></div>
+
+    <header class="hud">
+      <div class="brand">
+        <div class="btc-icon" aria-hidden="true">₿</div>
+        <div>
+          <h1>Bitcoin (BTC/USD)</h1>
+          <span id="date-label">Today's price chart</span>
+        </div>
+      </div>
+      <div class="price-panel">
+        <div class="current-price" id="current-price">—</div>
+        <div class="change" id="change-pct">—</div>
+      </div>
+    </header>
+
+    <div class="hud error-banner" id="error-banner">
+      Live data unavailable — showing demo chart
+    </div>
+
+    <div class="hud loader" id="loader">
+      <div class="spinner"></div>
+      <p>Loading today's BTC data…</p>
+    </div>
+
+    <div class="hud hint visible" id="hint">Drag to rotate · Scroll to zoom</div>
+
+    <aside class="hud stats-card">
+      <h2>24h Summary</h2>
+      <div class="stat-row">
+        <span class="label">High</span>
+        <span class="value" id="stat-high">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Low</span>
+        <span class="value" id="stat-low">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Open</span>
+        <span class="value" id="stat-open">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Data points</span>
+        <span class="value" id="stat-points">—</span>
+      </div>
+    </aside>
+
+    <div class="hud tooltip" id="tooltip">
+      <div class="time" id="tip-time">—</div>
+      <div class="price" id="tip-price">—</div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+      const BTC_COLOR = 0xf7931a;
+      const UP_COLOR = 0x22c55e;
+      const DOWN_COLOR = 0xef4444;
+
+      /* ── DOM ── */
+      const loader = document.getElementById("loader");
+      const errorBanner = document.getElementById("error-banner");
+      const currentPriceEl = document.getElementById("current-price");
+      const changePctEl = document.getElementById("change-pct");
+      const dateLabel = document.getElementById("date-label");
+      const hintEl = document.getElementById("hint");
+      const tooltip = document.getElementById("tooltip");
+      const tipTime = document.getElementById("tip-time");
+      const tipPrice = document.getElementById("tip-price");
+
+      const fmt = (n) =>
+        n.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        });
+
+      const fmtTime = (ts) =>
+        new Date(ts).toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+      const todayStr = new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      });
+      dateLabel.textContent = todayStr;
+
+      /* ── Fetch today's BTC prices ── */
+      async function fetchBitcoinToday() {
+        const url =
+          "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=1";
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        return data.prices.map(([ts, price]) => ({ ts, price }));
+      }
+
+      function generateDemoData() {
+        const now = Date.now();
+        const points = [];
+        let price = 97000 + Math.random() * 2000;
+        for (let i = 288; i >= 0; i--) {
+          price += (Math.random() - 0.48) * 120;
+          price = Math.max(90000, Math.min(105000, price));
+          points.push({ ts: now - i * 5 * 60 * 1000, price });
+        }
+        return points;
+      }
+
+      let priceData = [];
+      let isUp = true;
+
+      try {
+        priceData = await fetchBitcoinToday();
+      } catch {
+        priceData = generateDemoData();
+        errorBanner.classList.add("show");
+      }
+
+      loader.classList.add("hidden");
+
+      const open = priceData[0].price;
+      const close = priceData[priceData.length - 1].price;
+      const high = Math.max(...priceData.map((p) => p.price));
+      const low = Math.min(...priceData.map((p) => p.price));
+      const changePct = ((close - open) / open) * 100;
+      isUp = changePct >= 0;
+
+      currentPriceEl.textContent = fmt(close);
+      changePctEl.textContent = `${isUp ? "+" : ""}${changePct.toFixed(2)}% today`;
+      changePctEl.className = `change ${isUp ? "up" : "down"}`;
+
+      document.getElementById("stat-high").textContent = fmt(high);
+      document.getElementById("stat-low").textContent = fmt(low);
+      document.getElementById("stat-open").textContent = fmt(open);
+      document.getElementById("stat-points").textContent = priceData.length;
+
+      /* ── Three.js ── */
+      const container = document.getElementById("canvas-container");
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0a0e14, 0.028);
+
+      const camera = new THREE.PerspectiveCamera(
+        50,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        200
+      );
+      camera.position.set(0, 8, 18);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x0a0e14);
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2.1;
+      controls.minDistance = 8;
+      controls.maxDistance = 40;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.25;
+
+      scene.add(new THREE.AmbientLight(0x334466, 0.5));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+      dirLight.position.set(8, 14, 6);
+      scene.add(dirLight);
+
+      const accentLight = new THREE.PointLight(BTC_COLOR, 2, 50);
+      accentLight.position.set(-8, 6, 4);
+      scene.add(accentLight);
+
+      /* ── Build 3D chart geometry from price data ── */
+      const chartGroup = new THREE.Group();
+      scene.add(chartGroup);
+
+      const prices = priceData.map((p) => p.price);
+      const minP = Math.min(...prices);
+      const maxP = Math.max(...prices);
+      const range = maxP - minP || 1;
+      const width = 16;
+      const heightScale = 6;
+
+      const normalized = priceData.map((p, i) => ({
+        x: (i / (priceData.length - 1)) * width - width / 2,
+        y: ((p.price - minP) / range) * heightScale + 0.5,
+        z: 0,
+        ts: p.ts,
+        price: p.price,
+      }));
+
+      const lineColor = isUp ? UP_COLOR : DOWN_COLOR;
+
+      // Main price line
+      const linePoints = normalized.map((p) => new THREE.Vector3(p.x, p.y, p.z));
+      const lineCurve = new THREE.CatmullRomCurve3(linePoints);
+      const lineGeo = new THREE.TubeGeometry(lineCurve, 256, 0.06, 8, false);
+      const lineMat = new THREE.MeshStandardMaterial({
+        color: lineColor,
+        emissive: lineColor,
+        emissiveIntensity: 0.5,
+        metalness: 0.4,
+        roughness: 0.3,
+      });
+      const lineMesh = new THREE.Mesh(lineGeo, lineMat);
+      chartGroup.add(lineMesh);
+
+      // Glow ribbon under the line
+      const ribbonVerts = [];
+      const ribbonColors = [];
+      const c = new THREE.Color(lineColor);
+      for (let i = 0; i < normalized.length - 1; i++) {
+        const a = normalized[i];
+        const b = normalized[i + 1];
+        ribbonVerts.push(
+          a.x, a.y, 0, b.x, b.y, 0, b.x, 0, 0,
+          a.x, a.y, 0, b.x, 0, 0, a.x, 0, 0
+        );
+        for (let j = 0; j < 6; j++) {
+          ribbonColors.push(c.r, c.g, c.b);
+        }
+      }
+      const ribbonBuffer = new THREE.BufferGeometry();
+      ribbonBuffer.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(ribbonVerts, 3)
+      );
+      ribbonBuffer.setAttribute(
+        "color",
+        new THREE.Float32BufferAttribute(ribbonColors, 3)
+      );
+      const ribbonMat = new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      chartGroup.add(new THREE.Mesh(ribbonBuffer, ribbonMat));
+
+      // 3D bars for each sampled point
+      const barGroup = new THREE.Group();
+      const step = Math.max(1, Math.floor(normalized.length / 48));
+      const markerMeshes = [];
+
+      for (let i = 0; i < normalized.length; i += step) {
+        const p = normalized[i];
+        const barH = p.y;
+        const barGeo = new THREE.BoxGeometry(0.12, barH, 0.12);
+        barGeo.translate(0, barH / 2, 0);
+        const barMat = new THREE.MeshStandardMaterial({
+          color: BTC_COLOR,
+          emissive: BTC_COLOR,
+          emissiveIntensity: 0.15,
+          metalness: 0.5,
+          roughness: 0.5,
+          transparent: true,
+          opacity: 0.55,
+        });
+        const bar = new THREE.Mesh(barGeo, barMat);
+        bar.position.set(p.x, 0, -0.5);
+        bar.userData = { index: i, ts: p.ts, price: p.price };
+        barGroup.add(bar);
+        markerMeshes.push(bar);
+      }
+      chartGroup.add(barGroup);
+
+      // Highlight sphere at latest price
+      const latest = normalized[normalized.length - 1];
+      const pulseGeo = new THREE.SphereGeometry(0.25, 24, 24);
+      const pulseMat = new THREE.MeshStandardMaterial({
+        color: BTC_COLOR,
+        emissive: BTC_COLOR,
+        emissiveIntensity: 0.8,
+      });
+      const pulseSphere = new THREE.Mesh(pulseGeo, pulseMat);
+      pulseSphere.position.set(latest.x, latest.y, 0.2);
+      chartGroup.add(pulseSphere);
+
+      const ringGeo = new THREE.RingGeometry(0.35, 0.42, 32);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: BTC_COLOR,
+        transparent: true,
+        opacity: 0.4,
+        side: THREE.DoubleSide,
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.copy(pulseSphere.position);
+      ring.rotation.x = -Math.PI / 2;
+      chartGroup.add(ring);
+
+      // Grid floor
+      const grid = new THREE.GridHelper(20, 20, 0x1e2a3a, 0x141c28);
+      grid.position.y = 0;
+      scene.add(grid);
+
+      // Axis labels as simple lines
+      const axisMat = new THREE.LineBasicMaterial({ color: 0x2a3a4e });
+      const yAxis = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(-width / 2 - 0.5, 0, 0),
+          new THREE.Vector3(-width / 2 - 0.5, heightScale + 1, 0),
+        ]),
+        axisMat
+      );
+      scene.add(yAxis);
+
+      /* ── Raycaster for hover ── */
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2();
+      let hoveredBar = null;
+
+      renderer.domElement.addEventListener("pointermove", (e) => {
+        mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObjects(markerMeshes);
+        if (hits.length) {
+          const bar = hits[0].object;
+          if (hoveredBar !== bar) {
+            if (hoveredBar) hoveredBar.material.emissiveIntensity = 0.15;
+            hoveredBar = bar;
+            bar.material.emissiveIntensity = 0.6;
+            tipTime.textContent = fmtTime(bar.userData.ts);
+            tipPrice.textContent = fmt(bar.userData.price);
+            tooltip.classList.add("visible");
+          }
+        } else {
+          if (hoveredBar) {
+            hoveredBar.material.emissiveIntensity = 0.15;
+            hoveredBar = null;
+          }
+          tooltip.classList.remove("visible");
+        }
+      });
+
+      renderer.domElement.addEventListener("pointerdown", () => {
+        hintEl.classList.remove("visible");
+      });
+
+      /* ── Particles ── */
+      const particleCount = 150;
+      const particlePos = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        particlePos[i * 3] = (Math.random() - 0.5) * 24;
+        particlePos[i * 3 + 1] = Math.random() * 10;
+        particlePos[i * 3 + 2] = (Math.random() - 0.5) * 12;
+      }
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute(
+        "position",
+        new THREE.BufferAttribute(particlePos, 3)
+      );
+      const particles = new THREE.Points(
+        particleGeo,
+        new THREE.PointsMaterial({
+          color: BTC_COLOR,
+          size: 0.06,
+          transparent: true,
+          opacity: 0.5,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      scene.add(particles);
+
+      /* ── Animate ── */
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        pulseSphere.scale.setScalar(1 + Math.sin(t * 3) * 0.12);
+        ring.scale.setScalar(1 + Math.sin(t * 2) * 0.2);
+        ring.material.opacity = 0.25 + Math.sin(t * 2) * 0.15;
+        accentLight.intensity = 1.5 + Math.sin(t * 1.5) * 0.5;
+
+        markerMeshes.forEach((bar, i) => {
+          bar.material.opacity = 0.4 + Math.sin(t * 1.2 + i * 0.3) * 0.15;
+        });
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    </script>
+  </body>
+</html>
