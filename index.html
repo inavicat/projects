@@ -1,0 +1,2023 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap Learning Hub</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .section-header {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 3rem;
+        border-radius: 0.5rem;
+      }
+      .section-title {
+        color: #0ea5e9;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        border-left: 5px solid #0ea5e9;
+        padding-left: 1rem;
+      }
+      .subsection {
+        background: white;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      }
+      .code-example {
+        background-color: #f5f5f5;
+        border-left: 4px solid #0ea5e9;
+        padding: 1rem;
+        margin: 1rem 0;
+        border-radius: 0.25rem;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+      .display-demo {
+        padding: 1rem;
+        margin: 0.5rem 0;
+        background-color: #f0f0f0;
+        border-radius: 0.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== HEADER ========== -->
+    <div class="section-header">
+      <div class="container">
+        <h1 class="display-4 fw-bold">🎓 Bootstrap Learning Hub</h1>
+        <p class="lead mb-0">
+          เรียนรู้ Bootstrap 5 ผ่านตัวอย่างและการฝึกปฏิบัติ
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container pb-5">
+      <!-- ========== 1. TYPOGRAPHY SECTION ========== -->
+      <section>
+        <h2 class="section-title">📝 Typography (ข้อความและตัวอักษร)</h2>
+
+        <div class="subsection">
+          <h3>Heading Elements (h1 - h6)</h3>
+          <p class="text-muted">
+            Bootstrap ให้ styling เริ่มต้นสำหรับ HTML heading tags
+          </p>
+          <div class="code-example">
+            &lt;h1&gt;Heading 1&lt;/h1&gt; &lt;h2&gt;Heading 2&lt;/h2&gt; ...
+            &lt;h6&gt;Heading 6&lt;/h6&gt;
+          </div>
+          <div>
+            <h1>H1 - Main Heading</h1>
+            <h2>H2 - Section Title</h2>
+            <h3>H3 - Subsection</h3>
+            <h4>H4 - Minor Heading</h4>
+            <h5>H5 - Small Heading</h5>
+            <h6>H6 - Smallest Heading</h6>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3>Paragraph Text</h3>
+          <p class="text-muted">ข้อความปกติและ styling ต่างๆ</p>
+          <div class="code-example">
+            &lt;p&gt;This is a paragraph...&lt;/p&gt; &lt;p class="lead"&gt;Lead
+            paragraph...&lt;/p&gt;
+          </div>
+          <p>
+            This is a regular paragraph of text to demonstrate the styling of
+            paragraphs in Bootstrap.
+          </p>
+          <p class="lead">
+            This is a lead paragraph. It stands out more and is typically used
+            for introductory text.
+          </p>
+        </div>
+
+        <div class="subsection">
+          <h3>Display Classes (display-1 to display-6)</h3>
+          <p class="text-muted">
+            ใช้สำหรับข้อความขนาดใหญ่พิเศษ - ใช้ได้กับ element ใด ๆ เช่น h1, div,
+            p, span ฯลฯ
+          </p>
+          <div class="code-example">
+            &lt;h1 class="display-1"&gt;Display 1&lt;/h1&gt; &lt;div
+            class="display-2"&gt;Display 2&lt;/div&gt; &lt;p
+            class="display-3"&gt;Display 3&lt;/p&gt;
+          </div>
+          <div class="display-demo">
+            <h1 class="display-1 mb-0">Display-1 (ใหญ่สุด)</h1>
+          </div>
+          <div class="display-demo">
+            <h1 class="display-2 mb-0">Display-2</h1>
+          </div>
+          <div class="display-demo">
+            <h1 class="display-3 mb-0">Display-3</h1>
+          </div>
+          <div class="display-demo">
+            <h1 class="display-4 mb-0">Display-4</h1>
+          </div>
+          <div class="display-demo">
+            <h1 class="display-5 mb-0">Display-5</h1>
+          </div>
+          <div class="display-demo">
+            <h1 class="display-6 mb-0">Display-6 (เล็กสุด)</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 2. PROJECTS SHOWCASE ========== -->
+      <section>
+        <h2 class="section-title">🚀 Featured Projects</h2>
+        <p class="text-muted mb-3">
+          ตัวอย่างโครงการและหน้าเว็บที่สร้างด้วย Bootstrap
+        </p>
+
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=300&q=80"
+                class="card-img-top"
+                alt="Mental Health Landing"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Mindful Flow</h5>
+                <p class="card-text text-muted">
+                  Liquid design landing page สำหรับ mental health support
+                </p>
+                <a href="mental-health-landing.html" class="btn btn-primary"
+                  >View Landing Page</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=300&q=80"
+                class="card-img-top"
+                alt="Padding vs Margin"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Padding vs Margin</h5>
+                <p class="card-text text-muted">
+                  เปรียบเทียบการใช้ Padding และ Margin ด้วยรูปภาพ
+                </p>
+                <a href="padding-margin-comparison.html" class="btn btn-primary"
+                  >View Comparison</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <img
+                src="https://picsum.photos/seed/project1/300/200"
+                class="card-img-top"
+                alt="Sample Project"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Sample Project</h5>
+                <p class="card-text text-muted">ตัวอย่างโครงการเพิ่มเติม</p>
+                <a href="#" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 3. DISPLAY CLASSES ON DIFFERENT ELEMENTS ========== -->
+      <section>
+        <h2 class="section-title">✨ Display Classes บน Elements ต่างๆ</h2>
+        <p class="text-muted mb-3">
+          Display classes ไม่ได้ผูกติดกับ h1 เท่านั้น - ใช้ได้ทั่วไป
+        </p>
+
+        <div class="subsection">
+          <div class="row">
+            <div class="col-md-6">
+              <h5>บน h1 (Semantic)</h5>
+              <div class="code-example">
+                &lt;h1 class="display-1"&gt;Heading&lt;/h1&gt;
+              </div>
+              <h1 class="display-1" style="font-size: 2rem">✓ บน h1</h1>
+            </div>
+            <div class="col-md-6">
+              <h5>บน div (Generic)</h5>
+              <div class="code-example">
+                &lt;div class="display-1"&gt;Large text&lt;/div&gt;
+              </div>
+              <div class="display-1" style="font-size: 2rem">✓ บน div</div>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <h5>บน p (Paragraph)</h5>
+              <div class="code-example">
+                &lt;p class="display-2"&gt;Large text&lt;/p&gt;
+              </div>
+              <p class="display-2" style="font-size: 1.8rem; margin: 0">
+                ✓ บน p
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h5>บน span (Inline)</h5>
+              <div class="code-example">
+                &lt;span class="display-3"&gt;Large text&lt;/span&gt;
+              </div>
+              <span class="display-3" style="font-size: 1.6rem">✓ บน span</span>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <h5>บน button</h5>
+              <div class="code-example">
+                &lt;button class="display-4"&gt;Button&lt;/button&gt;
+              </div>
+              <button class="btn display-4" style="font-size: 1.4rem">
+                ✓ บน button
+              </button>
+            </div>
+            <div class="col-md-6">
+              <h5>บน a (Link)</h5>
+              <div class="code-example">
+                &lt;a class="display-5"&gt;Link&lt;/a&gt;
+              </div>
+              <a href="#" class="display-5" style="font-size: 1.2rem"
+                >✓ บน link</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flexbox Comprehensive Guide -->
+      <section>
+        <h2 class="section-title">⚡ Flexbox - Complete Guide</h2>
+        <p class="text-muted mb-3">
+          Flexbox เป็น layout model ที่ทรงพลัง สำหรับจัดเรียง elements
+          ในแนวนอน/แนวตั้ง
+        </p>
+
+        <!-- 1. justify-content -->
+        <div class="subsection">
+          <h4>1. Justify-Content (จัดตำแหน่งในแนวนอน)</h4>
+          <p class="text-muted">
+            ควบคุมการจัดเรียง items ตามแกน main (ปกติคือแนวนอน)
+          </p>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-start (ค่า default)</h5>
+            <div class="code-example">class="d-flex justify-content-start"</div>
+            <div
+              class="d-flex justify-content-start"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-end</h5>
+            <div class="code-example">class="d-flex justify-content-end"</div>
+            <div
+              class="d-flex justify-content-end"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-center</h5>
+            <div class="code-example">
+              class="d-flex justify-content-center"
+            </div>
+            <div
+              class="d-flex justify-content-center"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-between (กระจายเต็ม)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-between"
+            </div>
+            <div
+              class="d-flex justify-content-between"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-around (เว้นระยะสม่ำเสมอ)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-around"
+            </div>
+            <div
+              class="d-flex justify-content-around"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-evenly (เว้นระยะเท่ากัน)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-evenly"
+            </div>
+            <div
+              class="d-flex justify-content-evenly"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. align-items -->
+        <div class="subsection">
+          <h4>2. Align-Items (จัดตำแหน่งในแนวตั้ง)</h4>
+          <p class="text-muted">
+            ควบคุมการจัดเรียง items ตามแกน cross (ปกติคือแนวตั้ง)
+          </p>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-start</h5>
+            <div class="code-example">class="d-flex align-items-start"</div>
+            <div
+              class="d-flex align-items-start"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-3 bg-warning text-dark rounded m-1">
+                Item 2 (taller)
+              </div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-center</h5>
+            <div class="code-example">class="d-flex align-items-center"</div>
+            <div
+              class="d-flex align-items-center"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-3 bg-warning text-dark rounded m-1">
+                Item 2 (taller)
+              </div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-end</h5>
+            <div class="code-example">class="d-flex align-items-end"</div>
+            <div
+              class="d-flex align-items-end"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-3 bg-warning text-dark rounded m-1">
+                Item 2 (taller)
+              </div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-stretch (ขยายเต็ม)</h5>
+            <div class="code-example">class="d-flex align-items-stretch"</div>
+            <div
+              class="d-flex align-items-stretch"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 2</div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. flex-direction -->
+        <div class="subsection">
+          <h4>3. Flex-Direction (ทิศทางการจัดเรียง)</h4>
+          <p class="text-muted">กำหนดทิศทางของ main axis</p>
+
+          <div class="mb-4">
+            <h5 class="small">flex-row (ค่า default)</h5>
+            <div class="code-example">class="d-flex flex-row"</div>
+            <div
+              class="d-flex flex-row"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-column (แนวตั้ง)</h5>
+            <div class="code-example">class="d-flex flex-column"</div>
+            <div
+              class="d-flex flex-column"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-row-reverse (กลับด้าน)</h5>
+            <div class="code-example">class="d-flex flex-row-reverse"</div>
+            <div
+              class="d-flex flex-row-reverse"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-column-reverse (แนวตั้งกลับด้าน)</h5>
+            <div class="code-example">class="d-flex flex-column-reverse"</div>
+            <div
+              class="d-flex flex-column-reverse"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. flex-wrap -->
+        <div class="subsection">
+          <h4>4. Flex-Wrap (ห่อบรรทัด)</h4>
+          <p class="text-muted">กำหนดว่า items ห่อบรรทัดเมื่อไม่พอ</p>
+
+          <div class="mb-4">
+            <h5 class="small">flex-nowrap (ค่า default - ไม่ห่อ)</h5>
+            <div class="code-example">class="d-flex flex-nowrap"</div>
+            <div
+              class="d-flex flex-nowrap"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                overflow-x: auto;
+              "
+            >
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 1
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 2
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 3
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 4
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 5
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-wrap (ห่อบรรทัดเมื่อต้องการ)</h5>
+            <div class="code-example">class="d-flex flex-wrap"</div>
+            <div
+              class="d-flex flex-wrap"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-danger text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 3</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 4</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 5</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-wrap-reverse (ห่อบรรทัดกลับด้าน)</h5>
+            <div class="code-example">class="d-flex flex-wrap-reverse"</div>
+            <div
+              class="d-flex flex-wrap-reverse"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-danger text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 3</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 4</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. gap -->
+        <div class="subsection">
+          <h4>5. Gap (ระยะห่าง)</h4>
+          <p class="text-muted">
+            ใช้ gap-{size} เพื่อเพิ่มระยะห่างระหว่าง items
+          </p>
+
+          <div class="mb-4">
+            <h5 class="small">gap-2</h5>
+            <div class="code-example">class="d-flex gap-2"</div>
+            <div
+              class="d-flex gap-2"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-secondary text-white rounded">Item 1</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 2</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">gap-4 (ระยะห่างมากขึ้น)</h5>
+            <div class="code-example">class="d-flex gap-4"</div>
+            <div
+              class="d-flex gap-4"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-secondary text-white rounded">Item 1</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 2</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. flex grow/shrink -->
+        <div class="subsection">
+          <h4>6. Flex-Grow & Flex-Shrink (ยืด/หด)</h4>
+          <p class="text-muted">ควบคุมว่า items ยืดหรือหดได้มากน้อยเพียงใด</p>
+
+          <div class="mb-4">
+            <h5 class="small">flex-grow-1 (ขยายเต็มพื้นที่ว่าง)</h5>
+            <div class="code-example">
+              class="d-flex" &lt;div class="p-2 flex-grow-1"&gt;
+            </div>
+            <div
+              class="d-flex gap-2"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-primary text-white rounded">Fixed 1</div>
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Grow 1
+              </div>
+              <div class="p-2 bg-primary text-white rounded">Fixed 2</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">ทั้ง flex-grow-1</h5>
+            <div class="code-example">
+              class="d-flex" &lt;div class="p-2 flex-grow-1"&gt; (ทั้ง 3)
+            </div>
+            <div
+              class="d-flex gap-2"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Item 1
+              </div>
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Item 2
+              </div>
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Item 3
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Responsive Flexbox -->
+        <div class="subsection">
+          <h4>7. Responsive Flexbox (ปรับตามขนาดหน้าจอ)</h4>
+          <p class="text-muted">Flexbox ที่เปลี่ยนแปลงตามขนาดหน้าจอ (Breakpoints)</p>
+
+          <div class="mb-4">
+            <h5 class="small">Responsive Direction (แนวนอน → แนวตั้ง)</h5>
+            <div class="code-example">
+class="d-flex flex-column flex-md-row flex-lg-row"
+              </div>
+            <div class="alert alert-info mb-3">
+              <strong>📱 Mobile (xs):</strong> แนวตั้ง | <strong>📱 Tablet (md):</strong> แนวนอน | <strong>💻 Desktop (lg):</strong> แนวนอน
+            </div>
+            <div
+              class="d-flex flex-column flex-md-row gap-2"
+              style="background-color: #e9ecef; border-radius: 0.5rem; padding: 1rem;"
+            >
+              <div class="p-3 bg-primary text-white rounded flex-md-grow-1">
+                Item 1
+              </div>
+              <div class="p-3 bg-primary text-white rounded flex-md-grow-1">
+                Item 2
+              </div>
+              <div class="p-3 bg-primary text-white rounded flex-md-grow-1">
+                Item 3
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Responsive Justify-Content</h5>
+            <div class="code-example">
+class="d-flex justify-content-center justify-content-md-between"
+            </div>
+            <div class="alert alert-info mb-3">
+              <strong>Mobile:</strong> จัดกลาง | <strong>Desktop:</strong> กระจายเต็ม
+            </div>
+            <div
+              class="d-flex justify-content-center justify-content-md-between gap-2"
+              style="background-color: #e9ecef; border-radius: 0.5rem; padding: 1rem;"
+            >
+              <div class="p-2 bg-info text-white rounded">Box 1</div>
+              <div class="p-2 bg-info text-white rounded">Box 2</div>
+              <div class="p-2 bg-info text-white rounded">Box 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Responsive Gap</h5>
+            <div class="code-example">
+class="d-flex gap-2 gap-md-4"
+            </div>
+            <div class="alert alert-info mb-3">
+              <strong>Mobile:</strong> gap-2 (8px) | <strong>Desktop:</strong> gap-4 (24px)
+            </div>
+            <div
+              class="d-flex gap-2 gap-md-4"
+              style="background-color: #e9ecef; border-radius: 0.5rem; padding: 1rem;"
+            >
+              <div class="p-2 bg-warning text-dark rounded">Item 1</div>
+              <div class="p-2 bg-warning text-dark rounded">Item 2</div>
+              <div class="p-2 bg-warning text-dark rounded">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Responsive Alignment (Center → Between)</h5>
+            <div class="code-example">
+class="d-flex align-items-center justify-content-center align-items-md-start justify-content-md-between"
+            </div>
+            <div class="alert alert-info mb-3">
+              <strong>Mobile:</strong> จัดกลางทั้ง 2 แกน | <strong>Desktop:</strong> กระจายเต็มในแนวนอน
+            </div>
+            <div
+              class="d-flex align-items-center justify-content-center align-items-md-start justify-content-md-between gap-2"
+              style="background-color: #e9ecef; border-radius: 0.5rem; padding: 1rem; min-height: 120px;"
+            >
+              <div class="p-2 bg-success text-white rounded">Left</div>
+              <div class="p-2 bg-success text-white rounded">Center</div>
+              <div class="p-2 bg-success text-white rounded">Right</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Common Patterns -->
+        <div class="subsection">
+          <h4>8. Pattern ที่ใช้บ่อย</h4>
+          <p class="text-muted">การใช้ Flexbox ที่เป็นประโยชน์ทั่วไป</p>
+
+          <div class="mb-4">
+            <h5 class="small">Center Everything (จัดกลาง)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-center align-items-center"
+            </div>
+            <div
+              class="d-flex justify-content-center align-items-center"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="text-center">
+                <h5 class="mb-0">Centered Box</h5>
+                <p class="mb-0 text-muted">ทั้งแนวนอนและแนวตั้ง</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Responsive Navbar/Header</h5>
+            <div class="code-example">
+class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"
+            </div>
+            <div class="alert alert-info mb-3">
+              <strong>📱 Mobile:</strong> Stack vertically | <strong>💻 Desktop:</strong> Spread horizontally
+            </div>
+            <div
+              class="d-flex flex-column flex-md-row justify-content-md-between align-items-center gap-3"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="fw-bold">Logo</div>
+              <div class="d-flex gap-3">
+                <a href="#" class="text-decoration-none">Home</a>
+                <a href="#" class="text-decoration-none">About</a>
+                <a href="#" class="text-decoration-none">Contact</a>
+              </div>
+              <button class="btn btn-sm btn-primary">Login</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Card with Footer</h5>
+            <div class="code-example">
+              class="d-flex flex-column" style="height: 100%"
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Card Title</h5>
+                <p class="card-text">Card content goes here...</p>
+              </div>
+              <div
+                class="d-flex justify-content-between gap-2"
+                style="padding: 1rem"
+              >
+                <button class="btn btn-sm btn-primary flex-grow-1">
+                  Action 1
+                </button>
+                <button class="btn btn-sm btn-secondary flex-grow-1">
+                  Action 2
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Responsive Two-Column Layout</h5>
+            <div class="code-example">
+class="d-flex flex-column flex-lg-row gap-3"
+            </div>
+            <div class="alert alert-info mb-3">
+              <strong>📱 Mobile:</strong> Single column | <strong>💻 Desktop:</strong> Two columns
+            </div>
+            <div
+              class="d-flex flex-column flex-lg-row gap-3"
+              style="background-color: #e9ecef; border-radius: 0.5rem; padding: 1rem; min-height: 150px;"
+            >
+              <div class="p-3 bg-info text-white rounded flex-lg-grow-0" style="flex-basis: 200px;">
+                Sidebar
+              </div>
+              <div class="p-3 bg-warning text-dark rounded flex-lg-grow-1">
+                Main Content
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Breakpoint Reference -->
+        <div class="subsection">
+          <h4>9. Bootstrap Breakpoints & Responsive Classes</h4>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+              <thead class="table-primary">
+                <tr>
+                  <th>Breakpoint</th>
+                  <th>Class Suffix</th>
+                  <th>Screen Width</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Extra Small</strong></td>
+                  <td>(none)</td>
+                  <td>&lt; 576px</td>
+                  <td>d-flex</td>
+                </tr>
+                <tr>
+                  <td><strong>Small (sm)</strong></td>
+                  <td>-sm-</td>
+                  <td>≥ 576px</td>
+                  <td>d-sm-flex, flex-sm-row</td>
+                </tr>
+                <tr>
+                  <td><strong>Medium (md)</strong></td>
+                  <td>-md-</td>
+                  <td>≥ 768px</td>
+                  <td>d-md-flex, flex-md-row</td>
+                </tr>
+                <tr>
+                  <td><strong>Large (lg)</strong></td>
+                  <td>-lg-</td>
+                  <td>≥ 992px</td>
+                  <td>d-lg-flex, flex-lg-row</td>
+                </tr>
+                <tr>
+                  <td><strong>X-Large (xl)</strong></td>
+                  <td>-xl-</td>
+                  <td>≥ 1200px</td>
+                  <td>d-xl-flex, flex-xl-row</td>
+                </tr>
+                <tr>
+                  <td><strong>XX-Large (xxl)</strong></td>
+                  <td>-xxl-</td>
+                  <td>≥ 1400px</td>
+                  <td>d-xxl-flex, flex-xxl-row</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 10. Quick Reference Table -->
+        <div class="subsection">
+          <h4>10. Quick Reference</h4>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+              <thead class="table-primary">
+                <tr>
+                  <th>Property</th>
+                  <th>Values</th>
+                  <th>Bootstrap Class</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>justify-content</strong></td>
+                  <td>start, end, center, between, around, evenly</td>
+                  <td>justify-content-{value}, justify-content-{breakpoint}-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>align-items</strong></td>
+                  <td>start, end, center, stretch, baseline</td>
+                  <td>align-items-{value}, align-items-{breakpoint}-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>flex-direction</strong></td>
+                  <td>row, column, row-reverse, column-reverse</td>
+                  <td>flex-{value}, flex-{breakpoint}-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>flex-wrap</strong></td>
+                  <td>wrap, nowrap, wrap-reverse</td>
+                  <td>flex-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>gap</strong></td>
+                  <td>0-5</td>
+                  <td>gap-{0-5}, gap-{breakpoint}-{0-5}</td>
+                </tr>
+                <tr>
+                  <td><strong>flex-grow</strong></td>
+                  <td>0, 1</td>
+                  <td>flex-grow-{0-1}, flex-{breakpoint}-grow-{0-1}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+          <p class="text-muted">
+            ควบคุมการจัดเรียง items ตามแกน main (ปกติคือแนวนอน)
+          </p>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-start (ค่า default)</h5>
+            <div class="code-example">class="d-flex justify-content-start"</div>
+            <div
+              class="d-flex justify-content-start"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-end</h5>
+            <div class="code-example">class="d-flex justify-content-end"</div>
+            <div
+              class="d-flex justify-content-end"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-center</h5>
+            <div class="code-example">
+              class="d-flex justify-content-center"
+            </div>
+            <div
+              class="d-flex justify-content-center"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-between (กระจายเต็ม)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-between"
+            </div>
+            <div
+              class="d-flex justify-content-between"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-around (เว้นระยะสม่ำเสมอ)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-around"
+            </div>
+            <div
+              class="d-flex justify-content-around"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">justify-content-evenly (เว้นระยะเท่ากัน)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-evenly"
+            </div>
+            <div
+              class="d-flex justify-content-evenly"
+              style="
+                height: 100px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-info text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-info text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. align-items -->
+        <div class="subsection">
+          <h4>2. Align-Items (จัดตำแหน่งในแนวตั้ง)</h4>
+          <p class="text-muted">
+            ควบคุมการจัดเรียง items ตามแกน cross (ปกติคือแนวตั้ง)
+          </p>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-start</h5>
+            <div class="code-example">class="d-flex align-items-start"</div>
+            <div
+              class="d-flex align-items-start"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-3 bg-warning text-dark rounded m-1">
+                Item 2 (taller)
+              </div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-center</h5>
+            <div class="code-example">class="d-flex align-items-center"</div>
+            <div
+              class="d-flex align-items-center"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-3 bg-warning text-dark rounded m-1">
+                Item 2 (taller)
+              </div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-end</h5>
+            <div class="code-example">class="d-flex align-items-end"</div>
+            <div
+              class="d-flex align-items-end"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-3 bg-warning text-dark rounded m-1">
+                Item 2 (taller)
+              </div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">align-items-stretch (ขยายเต็ม)</h5>
+            <div class="code-example">class="d-flex align-items-stretch"</div>
+            <div
+              class="d-flex align-items-stretch"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 1</div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 2</div>
+              <div class="p-2 bg-warning text-dark rounded m-1">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. flex-direction -->
+        <div class="subsection">
+          <h4>3. Flex-Direction (ทิศทางการจัดเรียง)</h4>
+          <p class="text-muted">กำหนดทิศทางของ main axis</p>
+
+          <div class="mb-4">
+            <h5 class="small">flex-row (ค่า default)</h5>
+            <div class="code-example">class="d-flex flex-row"</div>
+            <div
+              class="d-flex flex-row"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-column (แนวตั้ง)</h5>
+            <div class="code-example">class="d-flex flex-column"</div>
+            <div
+              class="d-flex flex-column"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-row-reverse (กลับด้าน)</h5>
+            <div class="code-example">class="d-flex flex-row-reverse"</div>
+            <div
+              class="d-flex flex-row-reverse"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-column-reverse (แนวตั้งกลับด้าน)</h5>
+            <div class="code-example">class="d-flex flex-column-reverse"</div>
+            <div
+              class="d-flex flex-column-reverse"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-success text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-success text-white rounded m-1">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. flex-wrap -->
+        <div class="subsection">
+          <h4>4. Flex-Wrap (ห่อบรรทัด)</h4>
+          <p class="text-muted">กำหนดว่า items ห่อบรรทัดเมื่อไม่พอ</p>
+
+          <div class="mb-4">
+            <h5 class="small">flex-nowrap (ค่า default - ไม่ห่อ)</h5>
+            <div class="code-example">class="d-flex flex-nowrap"</div>
+            <div
+              class="d-flex flex-nowrap"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                overflow-x: auto;
+              "
+            >
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 1
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 2
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 3
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 4
+              </div>
+              <div
+                class="p-2 bg-danger text-white rounded m-1"
+                style="min-width: 120px"
+              >
+                Item 5
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-wrap (ห่อบรรทัดเมื่อต้องการ)</h5>
+            <div class="code-example">class="d-flex flex-wrap"</div>
+            <div
+              class="d-flex flex-wrap"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-danger text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 3</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 4</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 5</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">flex-wrap-reverse (ห่อบรรทัดกลับด้าน)</h5>
+            <div class="code-example">class="d-flex flex-wrap-reverse"</div>
+            <div
+              class="d-flex flex-wrap-reverse"
+              style="background-color: #e9ecef; border-radius: 0.5rem"
+            >
+              <div class="p-2 bg-danger text-white rounded m-1">Item 1</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 2</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 3</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 4</div>
+              <div class="p-2 bg-danger text-white rounded m-1">Item 5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. gap -->
+        <div class="subsection">
+          <h4>5. Gap (ระยะห่าง)</h4>
+          <p class="text-muted">
+            ใช้ gap-{size} เพื่อเพิ่มระยะห่างระหว่าง items
+          </p>
+
+          <div class="mb-4">
+            <h5 class="small">gap-2</h5>
+            <div class="code-example">class="d-flex gap-2"</div>
+            <div
+              class="d-flex gap-2"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-secondary text-white rounded">Item 1</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 2</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 3</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">gap-4 (ระยะห่างมากขึ้น)</h5>
+            <div class="code-example">class="d-flex gap-4"</div>
+            <div
+              class="d-flex gap-4"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-secondary text-white rounded">Item 1</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 2</div>
+              <div class="p-2 bg-secondary text-white rounded">Item 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. flex grow/shrink -->
+        <div class="subsection">
+          <h4>6. Flex-Grow & Flex-Shrink (ยืด/หด)</h4>
+          <p class="text-muted">ควบคุมว่า items ยืดหรือหดได้มากน้อยเพียงใด</p>
+
+          <div class="mb-4">
+            <h5 class="small">flex-grow-1 (ขยายเต็มพื้นที่ว่าง)</h5>
+            <div class="code-example">
+              class="d-flex" &lt;div class="p-2 flex-grow-1"&gt;
+            </div>
+            <div
+              class="d-flex gap-2"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-primary text-white rounded">Fixed 1</div>
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Grow 1
+              </div>
+              <div class="p-2 bg-primary text-white rounded">Fixed 2</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">ทั้ง flex-grow-1</h5>
+            <div class="code-example">
+              class="d-flex" &lt;div class="p-2 flex-grow-1"&gt; (ทั้ง 3)
+            </div>
+            <div
+              class="d-flex gap-2"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Item 1
+              </div>
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Item 2
+              </div>
+              <div class="p-2 bg-primary text-white rounded flex-grow-1">
+                Item 3
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Common Patterns -->
+        <div class="subsection">
+          <h4>7. Pattern ที่ใช้บ่อย</h4>
+          <p class="text-muted">การใช้ Flexbox ที่เป็นประโยชน์ทั่วไป</p>
+
+          <div class="mb-4">
+            <h5 class="small">Center Everything (จัดกลาง)</h5>
+            <div class="code-example">
+              class="d-flex justify-content-center align-items-center"
+              style="height: 200px;"
+            </div>
+            <div
+              class="d-flex justify-content-center align-items-center"
+              style="
+                height: 150px;
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+              "
+            >
+              <div class="text-center">
+                <h5 class="mb-0">Centered Box</h5>
+                <p class="mb-0 text-muted">ทั้งแนวนอนและแนวตั้ง</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Navbar/Header Pattern</h5>
+            <div class="code-example">
+              class="d-flex justify-content-between align-items-center"
+            </div>
+            <div
+              class="d-flex justify-content-between align-items-center"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+              "
+            >
+              <div class="fw-bold">Logo</div>
+              <div class="d-flex gap-3">
+                <a href="#" class="text-decoration-none">Home</a>
+                <a href="#" class="text-decoration-none">About</a>
+                <a href="#" class="text-decoration-none">Contact</a>
+              </div>
+              <button class="btn btn-sm btn-primary">Login</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Card with Footer Pattern</h5>
+            <div class="code-example">
+              class="d-flex flex-column" style="height: 100%"
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Card Title</h5>
+                <p class="card-text">Card content goes here...</p>
+              </div>
+              <div
+                class="d-flex justify-content-between gap-2"
+                style="padding: 1rem"
+              >
+                <button class="btn btn-sm btn-primary flex-grow-1">
+                  Action 1
+                </button>
+                <button class="btn btn-sm btn-secondary flex-grow-1">
+                  Action 2
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Two-Column Layout (Side by Side)</h5>
+            <div class="code-example">class="d-flex gap-3"</div>
+            <div
+              class="d-flex gap-3"
+              style="
+                background-color: #e9ecef;
+                border-radius: 0.5rem;
+                padding: 1rem;
+                height: 150px;
+              "
+            >
+              <div class="p-3 bg-info text-white rounded flex-grow-1">
+                Sidebar
+              </div>
+              <div class="p-3 bg-warning text-dark rounded flex-grow-1">
+                Main Content
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Reference Table -->
+        <div class="subsection">
+          <h4>8. Quick Reference</h4>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+              <thead class="table-primary">
+                <tr>
+                  <th>Property</th>
+                  <th>Values</th>
+                  <th>Bootstrap Class</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>justify-content</strong></td>
+                  <td>start, end, center, between, around, evenly</td>
+                  <td>justify-content-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>align-items</strong></td>
+                  <td>start, end, center, stretch, baseline</td>
+                  <td>align-items-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>flex-direction</strong></td>
+                  <td>row, column, row-reverse, column-reverse</td>
+                  <td>flex-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>flex-wrap</strong></td>
+                  <td>wrap, nowrap, wrap-reverse</td>
+                  <td>flex-{value}</td>
+                </tr>
+                <tr>
+                  <td><strong>gap</strong></td>
+                  <td>0-5</td>
+                  <td>gap-{0-5}</td>
+                </tr>
+                <tr>
+                  <td><strong>flex-grow</strong></td>
+                  <td>0, 1</td>
+                  <td>flex-grow-{0-1}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 4. BUTTONS - COMPLETE GUIDE ========== -->
+      <section>
+        <h2 class="section-title">🔘 Buttons - Complete Guide</h2>
+        <p class="text-muted mb-3">
+          ปุ่มใน Bootstrap มีความยืดหยุ่น เรียบง่าย และสวยงาม ใช้งานได้ทั่วไป
+        </p>
+
+        <!-- 1. Button Styles -->
+        <div class="subsection">
+          <h4>1. Button Styles (สไตล์ปุ่ม)</h4>
+          <p class="text-muted">Bootstrap ให้ 9 สไตล์ปุ่มพื้นฐาน</p>
+
+          <div class="code-example">
+&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+          </div>
+
+          <div class="mb-4" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-success">Success</button>
+            <button class="btn btn-danger">Danger</button>
+            <button class="btn btn-warning">Warning</button>
+            <button class="btn btn-info">Info</button>
+            <button class="btn btn-light">Light</button>
+            <button class="btn btn-dark">Dark</button>
+          </div>
+        </div>
+
+        <!-- 2. Outline Buttons -->
+        <div class="subsection">
+          <h4>2. Outline Buttons (ปุ่มกรอบ)</h4>
+          <p class="text-muted">ปุ่มแบบกรอบ ไม่มีพื้นหลัง - ใช้เมื่อต้องการลดความเด่น</p>
+
+          <div class="code-example">
+&lt;button class="btn btn-outline-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-outline-danger"&gt;Danger&lt;/button&gt;
+          </div>
+
+          <div class="mb-4" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button class="btn btn-outline-primary">Primary</button>
+            <button class="btn btn-outline-secondary">Secondary</button>
+            <button class="btn btn-outline-success">Success</button>
+            <button class="btn btn-outline-danger">Danger</button>
+            <button class="btn btn-outline-warning">Warning</button>
+            <button class="btn btn-outline-info">Info</button>
+            <button class="btn btn-outline-dark">Dark</button>
+          </div>
+        </div>
+
+        <!-- 3. Button Sizes -->
+        <div class="subsection">
+          <h4>3. Button Sizes (ขนาดปุ่ม)</h4>
+          <p class="text-muted">Bootstrap ให้ 3 ขนาดปุ่ม: Large, Normal (default), Small</p>
+
+          <div class="code-example">
+&lt;button class="btn btn-primary btn-lg"&gt;Large Button&lt;/button&gt;
+&lt;button class="btn btn-primary"&gt;Normal Button&lt;/button&gt;
+&lt;button class="btn btn-primary btn-sm"&gt;Small Button&lt;/button&gt;
+          </div>
+
+          <div class="mb-4" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start;">
+            <button class="btn btn-primary btn-lg">Large</button>
+            <button class="btn btn-primary">Normal (default)</button>
+            <button class="btn btn-primary btn-sm">Small</button>
+          </div>
+        </div>
+
+        <!-- 4. Button States -->
+        <div class="subsection">
+          <h4>4. Button States (สถานะปุ่ม)</h4>
+          <p class="text-muted">ปุ่มสามารถมีสถานะต่างๆ: Active, Disabled, Loading</p>
+
+          <div class="mb-4">
+            <h5 class="small">Active Button</h5>
+            <div class="code-example">class="btn btn-primary active"</div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-primary">Normal</button>
+              <button class="btn btn-primary active">Active</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Disabled Button</h5>
+            <div class="code-example">class="btn btn-primary" disabled</div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-primary" disabled>Disabled</button>
+              <button class="btn btn-primary">Normal</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Loading Button (with spinner)</h5>
+            <div class="code-example">
+&lt;button class="btn btn-primary" disabled&gt;
+  &lt;span class="spinner-border spinner-border-sm me-2"&gt;&lt;/span&gt;
+  Loading...
+&lt;/button&gt;
+            </div>
+            <button class="btn btn-primary" disabled>
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Loading...
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Block Buttons -->
+        <div class="subsection">
+          <h4>5. Block Buttons (ปุ่มแบบขยายเต็มความกว้าง)</h4>
+          <p class="text-muted">ใช้ w-100 สำหรับปุ่มที่ขยายเต็มความกว้าง</p>
+
+          <div class="code-example">
+&lt;button class="btn btn-primary w-100"&gt;Full Width Button&lt;/button&gt;
+          </div>
+
+          <div class="mb-4">
+            <button class="btn btn-primary w-100 mb-2">Full Width Primary</button>
+            <button class="btn btn-danger w-100">Full Width Danger</button>
+          </div>
+        </div>
+
+        <!-- 6. Button Groups -->
+        <div class="subsection">
+          <h4>6. Button Groups (กลุ่มปุ่ม)</h4>
+          <p class="text-muted">จัดกลุ่มปุ่มเข้าด้วยกันโดยไม่มีระยะห่าง</p>
+
+          <div class="code-example">
+&lt;div class="btn-group" role="group"&gt;
+  &lt;button class="btn btn-outline-primary"&gt;Left&lt;/button&gt;
+  &lt;button class="btn btn-outline-primary"&gt;Middle&lt;/button&gt;
+  &lt;button class="btn btn-outline-primary"&gt;Right&lt;/button&gt;
+&lt;/div&gt;
+          </div>
+
+          <div class="mb-4">
+            <div class="btn-group" role="group">
+              <button class="btn btn-outline-primary">Left</button>
+              <button class="btn btn-outline-primary">Middle</button>
+              <button class="btn btn-outline-primary">Right</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Vertical Button Group</h5>
+            <div class="code-example">class="btn-group-vertical"</div>
+            <div class="btn-group-vertical d-flex" style="gap: 0;" role="group">
+              <button class="btn btn-outline-success">Top</button>
+              <button class="btn btn-outline-success">Middle</button>
+              <button class="btn btn-outline-success">Bottom</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Button with Icons -->
+        <div class="subsection">
+          <h4>7. Buttons with Icons (ปุ่มพร้อมไอคอน)</h4>
+          <p class="text-muted">รวมไอคอนกับข้อความในปุ่ม</p>
+
+          <div class="code-example">
+&lt;button class="btn btn-primary"&gt;
+  ❤️ Like
+&lt;/button&gt;
+&lt;button class="btn btn-outline-danger"&gt;
+  🗑️ Delete
+&lt;/button&gt;
+          </div>
+
+          <div class="mb-4" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button class="btn btn-primary">❤️ Like</button>
+            <button class="btn btn-success">✓ Save</button>
+            <button class="btn btn-outline-danger">🗑️ Delete</button>
+            <button class="btn btn-outline-info">⚙️ Settings</button>
+            <button class="btn btn-outline-secondary">↰ Back</button>
+          </div>
+        </div>
+
+        <!-- 8. Button Utilities -->
+        <div class="subsection">
+          <h4>8. Button Utilities (คุณสมบัติเพิ่มเติม)</h4>
+          <p class="text-muted">เอฟเฟกต์ และการปรับแต่ง</p>
+
+          <div class="mb-4">
+            <h5 class="small">Button with different Spacing (Padding)</h5>
+            <div class="code-example">class="btn btn-primary px-5 py-3"</div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-primary">Normal</button>
+              <button class="btn btn-primary px-5 py-3">Large Padding</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Button Link (แบบลิงก์)</h5>
+            <div class="code-example">class="btn btn-link"</div>
+            <div>
+              <button class="btn btn-link">This is a link button</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Button with Rounded</h5>
+            <div class="code-example">class="btn btn-primary rounded-pill"</div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-primary">Normal</button>
+              <button class="btn btn-primary rounded-pill">Rounded Pill</button>
+              <button class="btn btn-primary rounded-circle" style="width: 40px; height: 40px; padding: 0;">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Responsive Buttons -->
+        <div class="subsection">
+          <h4>9. Responsive Buttons</h4>
+          <p class="text-muted">ปุ่มที่เปลี่ยนแปลงตามขนาดหน้าจอ</p>
+
+          <div class="code-example">
+&lt;button class="btn btn-sm btn-md-primary btn-lg-primary"&gt;
+  Responsive Size
+&lt;/button&gt;
+&lt;button class="btn btn-primary w-100 w-md-auto"&gt;
+  Full on mobile, auto on desktop
+&lt;/button&gt;
+          </div>
+
+          <div class="alert alert-info mb-3">
+            <strong>📱 Mobile:</strong> Stacked, full-width | <strong>💻 Desktop:</strong> Inline, auto-width
+          </div>
+
+          <div class="mb-4">
+            <button class="btn btn-primary btn-sm w-100 w-md-auto">
+              Full Width Mobile
+            </button>
+          </div>
+        </div>
+
+        <!-- 10. Real-World Examples -->
+        <div class="subsection">
+          <h4>10. Real-World Examples</h4>
+          <p class="text-muted">ตัวอย่างการใช้ปุ่มในสถานการณ์จริง</p>
+
+          <div class="mb-4">
+            <h5 class="small">Form Actions</h5>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary">Submit</button>
+              <button class="btn btn-outline-secondary">Cancel</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Confirmation Dialog</h5>
+            <div class="alert alert-warning p-3 mb-3">
+              Are you sure you want to delete this item?
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-danger">Delete</button>
+              <button class="btn btn-outline-secondary">Cancel</button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Card Actions</h5>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Product</h5>
+                <p class="card-text">Amazing product description...</p>
+              </div>
+              <div class="d-flex gap-2 p-3">
+                <button class="btn btn-primary flex-grow-1">Buy Now</button>
+                <button class="btn btn-outline-secondary flex-grow-1">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="small">Pagination-like Buttons</h5>
+            <div class="btn-group" role="group">
+              <button class="btn btn-outline-primary">← Previous</button>
+              <button class="btn btn-primary">1</button>
+              <button class="btn btn-outline-primary">2</button>
+              <button class="btn btn-outline-primary">3</button>
+              <button class="btn btn-outline-primary">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Button Color Variants Table -->
+        <div class="subsection">
+          <h4>11. Button Color Reference</h4>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+              <thead class="table-primary">
+                <tr>
+                  <th>Class</th>
+                  <th>Filled Button</th>
+                  <th>Outline Button</th>
+                  <th>Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>btn-primary</code></td>
+                  <td><button class="btn btn-primary btn-sm">Primary</button></td>
+                  <td><button class="btn btn-outline-primary btn-sm">Primary</button></td>
+                  <td>Main action (Submit)</td>
+                </tr>
+                <tr>
+                  <td><code>btn-secondary</code></td>
+                  <td><button class="btn btn-secondary btn-sm">Secondary</button></td>
+                  <td><button class="btn btn-outline-secondary btn-sm">Secondary</button></td>
+                  <td>Secondary action</td>
+                </tr>
+                <tr>
+                  <td><code>btn-success</code></td>
+                  <td><button class="btn btn-success btn-sm">Success</button></td>
+                  <td><button class="btn btn-outline-success btn-sm">Success</button></td>
+                  <td>Positive action (Save)</td>
+                </tr>
+                <tr>
+                  <td><code>btn-danger</code></td>
+                  <td><button class="btn btn-danger btn-sm">Danger</button></td>
+                  <td><button class="btn btn-outline-danger btn-sm">Danger</button></td>
+                  <td>Destructive action (Delete)</td>
+                </tr>
+                <tr>
+                  <td><code>btn-warning</code></td>
+                  <td><button class="btn btn-warning btn-sm">Warning</button></td>
+                  <td><button class="btn btn-outline-warning btn-sm">Warning</button></td>
+                  <td>Warning/Caution</td>
+                </tr>
+                <tr>
+                  <td><code>btn-info</code></td>
+                  <td><button class="btn btn-info btn-sm">Info</button></td>
+                  <td><button class="btn btn-outline-info btn-sm">Info</button></td>
+                  <td>Informational</td>
+                </tr>
+                <tr>
+                  <td><code>btn-dark</code></td>
+                  <td><button class="btn btn-dark btn-sm">Dark</button></td>
+                  <td><button class="btn btn-outline-dark btn-sm">Dark</button></td>
+                  <td>Dark/Default</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 12. Quick Reference -->
+        <div class="subsection">
+          <h4>12. Button Classes Quick Reference</h4>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+              <thead class="table-primary">
+                <tr>
+                  <th>Property</th>
+                  <th>Classes</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Base</strong></td>
+                  <td>btn</td>
+                  <td>class="btn"</td>
+                </tr>
+                <tr>
+                  <td><strong>Style</strong></td>
+                  <td>btn-primary, btn-secondary, btn-success, etc.</td>
+                  <td>class="btn btn-primary"</td>
+                </tr>
+                <tr>
+                  <td><strong>Outline</strong></td>
+                  <td>btn-outline-{color}</td>
+                  <td>class="btn btn-outline-primary"</td>
+                </tr>
+                <tr>
+                  <td><strong>Size</strong></td>
+                  <td>btn-lg, btn-sm</td>
+                  <td>class="btn btn-primary btn-lg"</td>
+                </tr>
+                <tr>
+                  <td><strong>State</strong></td>
+                  <td>active, disabled</td>
+                  <td>class="btn btn-primary active"</td>
+                </tr>
+                <tr>
+                  <td><strong>Width</strong></td>
+                  <td>w-100</td>
+                  <td>class="btn btn-primary w-100"</td>
+                </tr>
+                <tr>
+                  <td><strong>Shape</strong></td>
+                  <td>rounded-pill, rounded-circle</td>
+                  <td>class="btn btn-primary rounded-pill"</td>
+                </tr>
+                <tr>
+                  <td><strong>Link</strong></td>
+                  <td>btn-link</td>
+                  <td>class="btn btn-link"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 5. BEST PRACTICES ========== -->
+      <section>
+        <h2 class="section-title">💡 Best Practices</h2>
+
+        <div class="subsection">
+          <div class="row">
+            <div class="col-md-6">
+              <h5 class="text-success">✓ ใช้อย่างถูกต้อง</h5>
+              <ul>
+                <li>
+                  ใช้ <code>&lt;h1&gt;-&lt;h6&gt;</code> สำหรับหัวข้อจริงๆ
+                </li>
+                <li>ใช้ display classes สำหรับขนาดตัวอักษร</li>
+                <li>พิจารณา SEO เมื่อเลือก heading tags</li>
+                <li>
+                  ใช้ <code>&lt;div&gt;</code> เมื่อไม่มี semantic element
+                  ที่เหมาะสม
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h5 class="text-danger">✗ หลีกเลี่ยง</h5>
+              <ul>
+                <li>อย่าข้ามระดับ heading (h1 → h3)</li>
+                <li>อย่าใช้ heading เฉพาะเพื่อขนาดตัวอักษร</li>
+                <li>อย่าใช้ display-1 ทีละ 2-3 ครั้ง ต่อหน้า</li>
+                <li>อย่าลืม semantic HTML เพื่อ SEO</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- ฺButton -->
+
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-dark text-white py-4 mt-5">
+      <div class="container text-center">
+        <p class="mb-0">
+          Bootstrap Learning Hub | ยินดีต้อนรับสู่การศึกษา Bootstrap 5
+        </p>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

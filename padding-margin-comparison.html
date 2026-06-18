@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เปรียบเทียบ Padding vs Margin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .demo-box {
+        background-color: #e3f2fd;
+        border: 3px solid #1976d2;
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: #1565c0;
+      }
+
+      .container-demo {
+        background-color: #fff3e0;
+        border: 2px dashed #f57c00;
+        min-height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+
+      .box-label {
+        background-color: #1976d2;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .margin-indicator {
+        background-color: rgba(244, 67, 54, 0.1);
+        border: 2px dashed #f44336;
+      }
+
+      .padding-indicator {
+        background-color: rgba(76, 175, 80, 0.1);
+        border: 2px dashed #4caf50;
+      }
+
+      .size-label {
+        font-size: 11px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 5px;
+      }
+
+      .legend {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .legend-color {
+        width: 30px;
+        height: 30px;
+        border-radius: 4px;
+        margin-right: 15px;
+      }
+
+      .title-section {
+        background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 8px;
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .comparison-row {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .class-code {
+        background-color: #f5f5f5;
+        border-left: 4px solid #1976d2;
+        padding: 15px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        overflow-x: auto;
+        margin: 10px 0;
+      }
+
+      table {
+        background-color: white;
+      }
+
+      .space-visual {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .content-box {
+        background-color: #e8f5e9;
+        border: 2px solid #4caf50;
+        padding: 15px;
+        color: #2e7d32;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .outer-box {
+        background-color: #ffebee;
+        border: 2px solid #f44336;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #1565c0;
+      }
+
+      .example-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .example-card {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .visual-example {
+        border: 3px solid #f44336;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .inner-content {
+        background-color: #e3f2fd;
+        padding: 15px;
+        border-radius: 4px;
+        text-align: center;
+        font-weight: bold;
+        color: #1565c0;
+      }
+
+      .axis-label {
+        font-size: 10px;
+        font-weight: bold;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid py-5">
+      <div class="container">
+        <!-- ส่วนหัวข้อ -->
+        <div class="title-section">
+          <h1 class="mb-2">⚡ Padding vs Margin</h1>
+          <p class="lead mb-0">
+            เปรียบเทียบการใช้ Padding และ Margin ใน Bootstrap CSS Classes
+          </p>
+        </div>
+
+        <!-- ส่วนคำอธิบาย -->
+        <div class="legend">
+          <h3 class="mb-4">📚 ความเข้าใจพื้นฐาน</h3>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="legend-item">
+                <div
+                  class="legend-color"
+                  style="background-color: #4caf50; border: 2px solid #2e7d32"
+                ></div>
+                <div>
+                  <strong>Padding (ระยะภายใน)</strong>
+                  <p class="mb-0">ระยะว่างระหว่าง Border กับ Content ภายใน</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="legend-item">
+                <div
+                  class="legend-color"
+                  style="background-color: #f44336; border: 2px dashed #d32f2f"
+                ></div>
+                <div>
+                  <strong>Margin (ระยะภายนอก)</strong>
+                  <p class="mb-0">ระยะว่างภายนอก Element จากองค์ประกอบอื่น</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 1: Padding Example -->
+        <div class="comparison-row">
+          <h2 class="mb-4">1️⃣ Padding Classes (p-*)</h2>
+          <p>
+            Padding เพิ่มระยะว่าง <strong>ภายใน</strong> Element ระหว่าง Border
+            และ Content
+          </p>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <h5>📝 Padding Classes</h5>
+              <div class="class-code">
+                p-0, p-1, p-2, p-3, p-4, p-5 pt-3 (top) pb-3 (bottom) ps-3
+                (start/left) pe-3 (end/right) px-3 (horizontal) py-3 (vertical)
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <h5>🎯 Visual Example</h5>
+              <div class="space-visual">
+                <div style="border: 2px solid #f44336; padding: 0">
+                  <div class="inner-content">ไม่มี Padding (p-0)</div>
+                </div>
+              </div>
+              <div class="space-visual">
+                <div style="border: 2px solid #f44336">
+                  <div class="inner-content p-3">มี Padding (p-3)</div>
+                </div>
+              </div>
+              <div class="space-visual">
+                <div style="border: 2px solid #f44336">
+                  <div class="inner-content p-5">มี Padding มากขึ้น (p-5)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 2: Margin Example -->
+        <div class="comparison-row">
+          <h2 class="mb-4">2️⃣ Margin Classes (m-*)</h2>
+          <p>
+            Margin สร้าง <strong>ระยะว่างภายนอก</strong> Element
+            จากองค์ประกอบอื่นๆ
+          </p>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <h5>📝 Margin Classes</h5>
+              <div class="class-code">
+                m-0, m-1, m-2, m-3, m-4, m-5 mt-3 (top) mb-3 (bottom) ms-3
+                (start/left) me-3 (end/right) mx-3 (horizontal) my-3 (vertical)
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <h5>🎯 Visual Example</h5>
+              <div class="outer-box p-3">
+                <div class="inner-content m-0">ไม่มี Margin (m-0)</div>
+              </div>
+              <div class="outer-box p-3" style="margin-top: 15px">
+                <div class="inner-content m-3">มี Margin (m-3)</div>
+              </div>
+              <div class="outer-box p-3" style="margin-top: 15px">
+                <div class="inner-content m-5">มี Margin มากขึ้น (m-5)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 3: เปรียบเทียบ Side by Side -->
+        <div class="comparison-row">
+          <h2 class="mb-4">3️⃣ เปรียบเทียบด้านกัน</h2>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <h5 class="text-center mb-4">WITH Padding (p-4)</h5>
+              <div
+                style="
+                  background-color: #ffebee;
+                  border: 3px dashed #f44336;
+                  padding: 20px;
+                "
+              >
+                <div
+                  style="
+                    background-color: #e3f2fd;
+                    border: 3px solid #1976d2;
+                    padding: 30px;
+                    text-align: center;
+                  "
+                >
+                  <strong>Content</strong>
+                </div>
+              </div>
+              <p class="text-center mt-3 text-muted">
+                ระยะว่าง <strong>ภายใน</strong> box (เขียว)
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <h5 class="text-center mb-4">WITH Margin (m-4)</h5>
+              <div
+                style="
+                  background-color: #ffebee;
+                  border: 3px dashed #f44336;
+                  padding: 20px;
+                "
+              >
+                <div
+                  style="
+                    background-color: #e3f2fd;
+                    border: 3px solid #1976d2;
+                    margin: 30px;
+                    text-align: center;
+                  "
+                >
+                  <strong>Content</strong>
+                </div>
+              </div>
+              <p class="text-center mt-3 text-muted">
+                ระยะว่าง <strong>ภายนอก</strong> box (แดง)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 4: ตารางสรุป -->
+        <div class="comparison-row">
+          <h2 class="mb-4">4️⃣ ตารางเปรียบเทียบ</h2>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+              <thead class="table-primary">
+                <tr>
+                  <th style="width: 25%">ด้าน</th>
+                  <th style="width: 25%">Padding</th>
+                  <th style="width: 25%">Margin</th>
+                  <th style="width: 25%">ความแตกต่าง</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>🎯 วัตถุประสงค์</strong></td>
+                  <td>ระยะว่างภายใน</td>
+                  <td>ระยะว่างภายนอก</td>
+                  <td>Padding = ใน, Margin = นอก</td>
+                </tr>
+                <tr>
+                  <td><strong>📍 ตำแหน่ง</strong></td>
+                  <td>ระหว่าง Border และ Content</td>
+                  <td>นอก Border</td>
+                  <td>Padding เป็นส่วนของ Element</td>
+                </tr>
+                <tr>
+                  <td><strong>🎨 พื้นหลัง</strong></td>
+                  <td>ได้รับสีพื้นหลัง</td>
+                  <td>ไม่ได้รับสีพื้นหลัง</td>
+                  <td>Padding จะเห็นสี Background</td>
+                </tr>
+                <tr>
+                  <td><strong>⚙️ การใช้งาน</strong></td>
+                  <td>p-0 ถึง p-5</td>
+                  <td>m-0 ถึง m-5</td>
+                  <td>ทั้งสองมี 6 ระดับ</td>
+                </tr>
+                <tr>
+                  <td><strong>📱 Responsive</strong></td>
+                  <td>p-md-3, pt-lg-4 ฯลฯ</td>
+                  <td>m-md-3, mt-lg-4 ฯลฯ</td>
+                  <td>ทั้งสองรองรับ Responsive</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 5: ปัญหาเบื้องต้น -->
+        <div class="comparison-row">
+          <h2 class="mb-4">5️⃣ ปัญหาเบื้องต้น: Margin Collapse</h2>
+          <p>
+            ⚠️ <strong>Margin Collapse:</strong> เมื่อ Margin
+            ของสองปลายสัมผัสกัน จะรวมกันเป็นค่ามากสุด ไม่ใช่บวกกัน
+          </p>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <h5>❌ ปัญหา: Margin Collapse</h5>
+              <div
+                style="
+                  background-color: #fff3cd;
+                  border: 2px solid #ffc107;
+                  padding: 15px;
+                  border-radius: 4px;
+                "
+              >
+                <div
+                  style="
+                    background-color: white;
+                    border: 2px solid #333;
+                    margin-bottom: 20px;
+                    padding: 10px;
+                    text-align: center;
+                  "
+                >
+                  Box 1 (mb-5)
+                </div>
+                <div
+                  style="
+                    background-color: white;
+                    border: 2px solid #333;
+                    margin-top: 20px;
+                    padding: 10px;
+                    text-align: center;
+                  "
+                >
+                  Box 2 (mt-5)
+                </div>
+              </div>
+              <p class="text-center mt-2 small">ระยะว่าง = 20px ไม่ใช่ 40px!</p>
+            </div>
+            <div class="col-lg-6">
+              <h5>✅ วิธีแก้: ใช้ Padding</h5>
+              <div
+                style="
+                  background-color: #c8e6c9;
+                  border: 2px solid #4caf50;
+                  padding: 20px;
+                  border-radius: 4px;
+                "
+              >
+                <div
+                  style="
+                    background-color: white;
+                    border: 2px solid #333;
+                    padding-bottom: 10px;
+                    text-align: center;
+                  "
+                >
+                  Box 1
+                </div>
+                <div
+                  style="
+                    background-color: white;
+                    border: 2px solid #333;
+                    padding-top: 10px;
+                    margin-top: 20px;
+                    text-align: center;
+                  "
+                >
+                  Box 2
+                </div>
+              </div>
+              <p class="text-center mt-2 small">ระยะว่าง = ตามที่ต้องการ ✓</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 6: การใช้งานจริง -->
+        <div class="comparison-row">
+          <h2 class="mb-4">6️⃣ ตัวอย่างการใช้งานจริง</h2>
+
+          <div class="example-grid">
+            <div class="example-card">
+              <h5>📦 Card Component</h5>
+              <div class="class-code">
+                &lt;div class="card"&gt; &lt;div class="card-body p-4"&gt;
+                ปลอดภัยใช้ Padding &lt;/div&gt; &lt;div class="card-footer
+                m-2"&gt; Footer &lt;/div&gt; &lt;/div&gt;
+              </div>
+            </div>
+            <div class="example-card">
+              <h5>📝 Form Group</h5>
+              <div class="class-code">
+                &lt;div class="mb-3"&gt; &lt;label class="form-label"&gt; Email
+                &lt;/label&gt; &lt;input class="form-control"&gt; &lt;/div&gt;
+              </div>
+            </div>
+            <div class="example-card">
+              <h5>🗂️ Container Layout</h5>
+              <div class="class-code">
+                &lt;div class="container py-5"&gt; &lt;div class="row gy-4"&gt;
+                &lt;div class="col-md-6 mb-4"&gt; Content &lt;/div&gt;
+                &lt;/div&gt; &lt;/div&gt;
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 7: ค่า Default -->
+        <div class="comparison-row">
+          <h2 class="mb-4">7️⃣ ค่า Default ของ Padding & Margin</h2>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="table-success">
+                <tr>
+                  <th>Class</th>
+                  <th>ค่า (rem)</th>
+                  <th>ค่า (px)</th>
+                  <th>ตัวอย่าง</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>p-0</code> / <code>m-0</code></td>
+                  <td>0</td>
+                  <td>0px</td>
+                  <td>ไม่มีระยะว่าง</td>
+                </tr>
+                <tr>
+                  <td><code>p-1</code> / <code>m-1</code></td>
+                  <td>0.25rem</td>
+                  <td>4px</td>
+                  <td>ระยะน้อย</td>
+                </tr>
+                <tr>
+                  <td><code>p-2</code> / <code>m-2</code></td>
+                  <td>0.5rem</td>
+                  <td>8px</td>
+                  <td>ระยะเล็กน้อย</td>
+                </tr>
+                <tr>
+                  <td><code>p-3</code> / <code>m-3</code></td>
+                  <td>1rem</td>
+                  <td>16px</td>
+                  <td>ระยะปกติ</td>
+                </tr>
+                <tr>
+                  <td><code>p-4</code> / <code>m-4</code></td>
+                  <td>1.5rem</td>
+                  <td>24px</td>
+                  <td>ระยะเหมาะสม</td>
+                </tr>
+                <tr>
+                  <td><code>p-5</code> / <code>m-5</code></td>
+                  <td>3rem</td>
+                  <td>48px</td>
+                  <td>ระยะมากขึ้น</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ตัวอย่างที่ 8: Tips & Tricks -->
+        <div class="comparison-row">
+          <h2 class="mb-4">8️⃣ 💡 Tips & Tricks</h2>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="alert alert-info">
+                <strong>✓ ใช้ Padding เมื่อ:</strong>
+                <ul class="mb-0">
+                  <li>ต้องการให้พื้นหลังรองรับ</li>
+                  <li>ต้องการหลีกเลี่ยง Margin Collapse</li>
+                  <li>ดีไซน์ Internal Spacing</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="alert alert-warning">
+                <strong>✓ ใช้ Margin เมื่อ:</strong>
+                <ul class="mb-0">
+                  <li>ต้องการระยะห่างระหว่าง Element</li>
+                  <li>ต้องการให้พื้นหลังไม่ครอบคลุม</li>
+                  <li>ปรับแต่ง Layout ระหว่าง Components</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ปุ่มกลับ -->
+        <div class="text-center mt-5">
+          <a href="index.html" class="btn btn-primary btn-lg"
+            >← กลับไปยัง Projects</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
