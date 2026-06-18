@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Learn GitHub Fundamentals — Three.js</title>
+    <title>Learn GitHub Fundamentals — Interactive 3D Guide</title>
     <style>
       * {
         margin: 0;
@@ -11,18 +11,41 @@
         box-sizing: border-box;
       }
 
+      :root {
+        --bg: #0d1117;
+        --panel: rgba(22, 27, 34, 0.82);
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --faint: #484f58;
+        --accent: #58a6ff;
+      }
+
       body {
         overflow: hidden;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
           Arial, sans-serif;
-        background: #0d1117;
-        color: #e6edf3;
+        background: var(--bg);
+        color: var(--text);
       }
 
       #canvas-container {
         position: fixed;
         inset: 0;
         z-index: 0;
+      }
+
+      /* Soft vignette so the 3D scene reads against the UI */
+      #vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 55%,
+          rgba(1, 4, 9, 0.55) 100%
+        );
       }
 
       /* ── HUD overlay ── */
@@ -54,7 +77,8 @@
       .logo {
         width: 36px;
         height: 36px;
-        fill: #e6edf3;
+        fill: var(--text);
+        filter: drop-shadow(0 0 8px rgba(88, 166, 255, 0.4));
       }
 
       header h1 {
@@ -64,7 +88,7 @@
       }
 
       header span {
-        color: #7d8590;
+        color: var(--muted);
         font-size: 0.85rem;
         margin-left: 0.25rem;
       }
@@ -74,14 +98,15 @@
         bottom: 2rem;
         left: 50%;
         transform: translateX(-50%);
-        width: min(560px, calc(100vw - 2rem));
-        background: rgba(22, 27, 34, 0.88);
-        border: 1px solid #30363d;
-        border-radius: 12px;
-        padding: 1.5rem 1.75rem;
-        backdrop-filter: blur(12px);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        transition: opacity 0.4s ease, transform 0.4s ease;
+        width: min(580px, calc(100vw - 2rem));
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.5rem 1.75rem 1.25rem;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
       }
 
       .topic-card.fade-out {
@@ -97,7 +122,7 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #58a6ff;
+        color: var(--accent);
         margin-bottom: 0.5rem;
       }
 
@@ -105,7 +130,8 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #58a6ff;
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
         animation: pulse 2s infinite;
       }
 
@@ -120,7 +146,7 @@
       }
 
       .topic-card h2 {
-        font-size: 1.35rem;
+        font-size: 1.4rem;
         font-weight: 700;
         margin-bottom: 0.6rem;
         letter-spacing: -0.02em;
@@ -129,40 +155,93 @@
       .topic-card p {
         font-size: 0.92rem;
         line-height: 1.65;
-        color: #8b949e;
+        color: var(--muted);
         margin-bottom: 1rem;
       }
 
       .code-snippet {
-        background: #0d1117;
+        background: #010409;
         border: 1px solid #21262d;
         border-radius: 8px;
-        padding: 0.75rem 1rem;
+        padding: 0.7rem 1rem;
         font-family: "SF Mono", "Fira Code", Consolas, monospace;
         font-size: 0.82rem;
         color: #79c0ff;
         overflow-x: auto;
         white-space: nowrap;
+        position: relative;
+      }
+
+      .code-snippet::before {
+        content: "$";
+        color: #3fb950;
+        margin-right: 0.6rem;
+        user-select: none;
+      }
+
+      .code-snippet.is-comment::before {
+        content: "";
+        margin: 0;
       }
 
       .code-snippet .comment {
-        color: #8b949e;
+        color: #6e7681;
       }
 
-      /* ── Navigation ── */
+      /* ── Card controls ── */
+      .card-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.1rem;
+      }
+
+      .ctrl-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        height: 34px;
+        padding: 0 0.85rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: rgba(48, 54, 61, 0.35);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+      }
+
+      .ctrl-btn:hover {
+        background: rgba(88, 166, 255, 0.16);
+        border-color: var(--accent);
+      }
+
+      .ctrl-btn:active {
+        transform: scale(0.96);
+      }
+
+      .ctrl-btn.play {
+        margin-left: auto;
+      }
+
+      /* ── Navigation dots ── */
       .nav-dots {
         bottom: 2rem;
         right: 2rem;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.55rem;
       }
 
       .nav-dot {
-        width: 10px;
-        height: 10px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
-        border: 2px solid #30363d;
+        border: 2px solid var(--border);
         background: transparent;
         cursor: pointer;
         transition: all 0.3s ease;
@@ -170,13 +249,14 @@
       }
 
       .nav-dot.active {
-        background: #58a6ff;
-        border-color: #58a6ff;
-        transform: scale(1.3);
+        background: var(--accent);
+        border-color: var(--accent);
+        transform: scale(1.35);
+        box-shadow: 0 0 10px var(--accent);
       }
 
       .nav-dot:hover:not(.active) {
-        border-color: #58a6ff;
+        border-color: var(--accent);
       }
 
       /* ── Progress bar ── */
@@ -193,6 +273,7 @@
         background: linear-gradient(90deg, #238636, #58a6ff);
         width: 0%;
         transition: width 0.5s ease;
+        box-shadow: 0 0 8px rgba(88, 166, 255, 0.6);
       }
 
       /* ── Side labels ── */
@@ -204,7 +285,7 @@
         font-weight: 600;
         letter-spacing: 0.15em;
         text-transform: uppercase;
-        color: #484f58;
+        color: var(--faint);
         user-select: none;
       }
 
@@ -218,13 +299,13 @@
 
       /* ── Controls hint ── */
       .hint {
-        top: 50%;
+        top: 1.5rem;
         left: 50%;
-        transform: translate(-50%, -50%);
+        transform: translateX(-50%);
         font-size: 0.75rem;
-        color: #484f58;
+        color: var(--faint);
         opacity: 0;
-        transition: opacity 1s ease 2s;
+        transition: opacity 1s ease 1.5s;
         pointer-events: none;
         text-align: center;
       }
@@ -236,6 +317,9 @@
       @media (max-width: 600px) {
         header {
           padding: 1rem;
+        }
+        header h1 {
+          font-size: 1rem;
         }
         .topic-card {
           bottom: 1rem;
@@ -255,6 +339,7 @@
   </head>
   <body>
     <div id="canvas-container"></div>
+    <div id="vignette"></div>
 
     <div class="hud progress-bar">
       <div class="progress-fill" id="progress"></div>
@@ -269,10 +354,12 @@
       <h1>GitHub Fundamentals <span>— Interactive 3D Guide</span></h1>
     </header>
 
-    <div class="hud side-label left">Git Branch Graph</div>
+    <div class="hud side-label left">Git Commit Graph</div>
     <div class="hud side-label right">Three.js Animation</div>
 
-    <div class="hud hint visible" id="hint">Drag to rotate · Scroll to zoom</div>
+    <div class="hud hint visible" id="hint">
+      Drag to rotate · Scroll to zoom · ← → to navigate · Space to pause
+    </div>
 
     <div class="hud topic-card" id="topic-card">
       <div class="topic-badge"><span class="dot"></span> Topic 1 of 8</div>
@@ -282,8 +369,19 @@
         collaborate on code, track changes, and manage projects — all in one
         place.
       </p>
-      <div class="code-snippet" id="topic-code">
+      <div class="code-snippet is-comment" id="topic-code">
         <span class="comment"># GitHub = Git + cloud hosting + collaboration</span>
+      </div>
+      <div class="card-nav">
+        <button class="ctrl-btn" id="prev-btn" aria-label="Previous topic">
+          ‹ Prev
+        </button>
+        <button class="ctrl-btn" id="next-btn" aria-label="Next topic">
+          Next ›
+        </button>
+        <button class="ctrl-btn play" id="play-btn" aria-label="Pause autoplay">
+          ⏸ Pause
+        </button>
       </div>
     </div>
 
@@ -301,6 +399,10 @@
     <script type="module">
       import * as THREE from "three";
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
       /* ── Topics data ── */
       const topics = [
@@ -308,13 +410,14 @@
           title: "What is GitHub?",
           desc: "GitHub is a cloud platform for hosting Git repositories. It lets teams collaborate on code, track changes, and manage projects — all in one place.",
           code: '<span class="comment"># GitHub = Git + cloud hosting + collaboration</span>',
+          isComment: true,
           color: 0x58a6ff,
           scene: "intro",
         },
         {
           title: "Repository (Repo)",
           desc: "A repository is a project folder tracked by Git. It holds your source code, documentation, and full commit history — the heart of every GitHub project.",
-          code: "git init my-project   <span class='comment'># create a new repo locally</span>",
+          code: "git init my-project   <span class='comment'># create a new repo</span>",
           color: 0x238636,
           scene: "repo",
         },
@@ -334,7 +437,7 @@
         },
         {
           title: "Branch",
-          desc: "Branches let you work on features in isolation without affecting the main codebase. The default branch is usually called main or master.",
+          desc: "A branch lets you work on a feature in isolation — see the blue line diverge from main. Nothing you do here touches the main codebase until you're ready.",
           code: "git checkout -b feature/login",
           color: 0x58a6ff,
           scene: "branch",
@@ -348,8 +451,8 @@
         },
         {
           title: "Merge",
-          desc: "Merging combines branch histories into one. GitHub supports merge commits, squash merges, and rebase merges depending on your workflow.",
-          code: "git merge feature/login   <span class='comment'># or via GitHub UI</span>",
+          desc: "Merging combines two histories into one — watch the feature branch curve back and rejoin main at a single commit. That node now contains both lines of work.",
+          code: "git merge feature/login   <span class='comment'># histories converge</span>",
           color: 0x238636,
           scene: "merge",
         },
@@ -364,7 +467,8 @@
 
       let currentTopic = 0;
       let autoPlayTimer = null;
-      const AUTO_INTERVAL = 7000;
+      let isPlaying = true;
+      const AUTO_INTERVAL = 8000;
 
       /* ── DOM refs ── */
       const card = document.getElementById("topic-card");
@@ -374,6 +478,9 @@
       const progressEl = document.getElementById("progress");
       const navDotsEl = document.getElementById("nav-dots");
       const hintEl = document.getElementById("hint");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const playBtn = document.getElementById("play-btn");
 
       topics.forEach((_, i) => {
         const dot = document.createElement("button");
@@ -392,8 +499,10 @@
           titleEl.textContent = t.title;
           descEl.textContent = t.desc;
           codeEl.innerHTML = t.code;
+          codeEl.classList.toggle("is-comment", !!t.isComment);
           card.querySelector(".topic-badge").innerHTML =
             `<span class="dot"></span> Topic ${index + 1} of ${topics.length}`;
+          card.style.borderColor = "#" + t.color.toString(16).padStart(6, "0");
           progressEl.style.width = `${((index + 1) / topics.length) * 100}%`;
           navDotsEl.querySelectorAll(".nav-dot").forEach((d, i) => {
             d.classList.toggle("active", i === index);
@@ -408,15 +517,42 @@
         goToTopic((currentTopic + 1) % topics.length);
       }
 
+      function prevTopic() {
+        goToTopic((currentTopic - 1 + topics.length) % topics.length);
+      }
+
       function resetAutoPlay() {
         clearInterval(autoPlayTimer);
-        autoPlayTimer = setInterval(nextTopic, AUTO_INTERVAL);
+        if (isPlaying) autoPlayTimer = setInterval(nextTopic, AUTO_INTERVAL);
       }
+
+      function togglePlay() {
+        isPlaying = !isPlaying;
+        playBtn.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+        playBtn.setAttribute(
+          "aria-label",
+          isPlaying ? "Pause autoplay" : "Resume autoplay"
+        );
+        resetAutoPlay();
+      }
+
+      prevBtn.addEventListener("click", prevTopic);
+      nextBtn.addEventListener("click", nextTopic);
+      playBtn.addEventListener("click", togglePlay);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") nextTopic();
+        else if (e.key === "ArrowLeft") prevTopic();
+        else if (e.key === " ") {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
 
       /* ── Three.js setup ── */
       const container = document.getElementById("canvas-container");
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x0d1117, 0.035);
+      scene.fog = new THREE.FogExp2(0x0d1117, 0.03);
 
       const camera = new THREE.PerspectiveCamera(
         55,
@@ -424,12 +560,14 @@
         0.1,
         200
       );
-      camera.position.set(0, 4, 14);
+      camera.position.set(0, 5, 16);
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setClearColor(0x0d1117);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
       container.appendChild(renderer.domElement);
 
       const controls = new OrbitControls(camera, renderer.domElement);
@@ -440,31 +578,100 @@
       controls.autoRotate = true;
       controls.autoRotateSpeed = 0.4;
 
+      /* ── Post-processing: bloom (separable final layer) ── */
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth, window.innerHeight),
+        0.85, // strength
+        0.5, // radius
+        0.12 // threshold
+      );
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+
       /* ── Lights ── */
-      scene.add(new THREE.AmbientLight(0x404060, 0.6));
-      const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+      scene.add(new THREE.AmbientLight(0x404060, 0.7));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.1);
       dirLight.position.set(5, 10, 7);
       scene.add(dirLight);
-      const pointLight = new THREE.PointLight(0x58a6ff, 1.5, 40);
+      const pointLight = new THREE.PointLight(0x58a6ff, 1.4, 45);
       pointLight.position.set(-6, 3, 4);
       scene.add(pointLight);
 
-      /* ── Git branch graph nodes ── */
+      /* ── Shared texture helpers ── */
+      function makeGlowTexture() {
+        const size = 128;
+        const cv = document.createElement("canvas");
+        cv.width = cv.height = size;
+        const ctx = cv.getContext("2d");
+        const g = ctx.createRadialGradient(
+          size / 2,
+          size / 2,
+          0,
+          size / 2,
+          size / 2,
+          size / 2
+        );
+        g.addColorStop(0, "rgba(255,255,255,1)");
+        g.addColorStop(0.25, "rgba(255,255,255,0.65)");
+        g.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, size, size);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+      const glowTex = makeGlowTexture();
+
+      function makeLabelSprite(text, colorHex) {
+        const cv = document.createElement("canvas");
+        const ctx = cv.getContext("2d");
+        const font = "600 44px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.font = font;
+        const padX = 28;
+        const w = Math.ceil(ctx.measureText(text).width) + padX * 2;
+        const h = 76;
+        cv.width = w;
+        cv.height = h;
+        ctx.font = font;
+        ctx.textBaseline = "middle";
+        // pill background
+        ctx.fillStyle = "rgba(13,17,23,0.85)";
+        ctx.beginPath();
+        ctx.roundRect(2, 2, w - 4, h - 4, 18);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#" + colorHex.toString(16).padStart(6, "0");
+        ctx.stroke();
+        ctx.fillStyle = "#" + colorHex.toString(16).padStart(6, "0");
+        ctx.fillText(text, padX, h / 2 + 2);
+
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const mat = new THREE.SpriteMaterial({
+          map: tex,
+          transparent: true,
+          depthWrite: false,
+        });
+        const sprite = new THREE.Sprite(mat);
+        const scale = 0.95;
+        sprite.scale.set((w / h) * scale, scale, 1);
+        return sprite;
+      }
+
+      /* ── Git commit graph ── */
       const graphGroup = new THREE.Group();
       scene.add(graphGroup);
 
       const nodeMeshes = [];
-      const branchLines = [];
-      const particleSystems = [];
 
-      const BRANCH_COLORS = [
-        0x58a6ff, 0x238636, 0xa371f7, 0xf78166, 0xd29922, 0xf0883e,
-      ];
-
-      // Branch paths: array of { branch, points: [{x,y,z}] }
+      // Each branch tells part of a story: main, a feature that merges back,
+      // a bugfix, and a release branch.
       const branchData = [
         {
-          branch: 0,
+          name: "main",
+          color: 0x58a6ff,
           points: [
             { x: -6, y: 0, z: 0 },
             { x: -4, y: 0, z: 0 },
@@ -476,122 +683,172 @@
           ],
         },
         {
-          branch: 1,
+          name: "feature/login",
+          color: 0x238636,
           points: [
             { x: 0, y: 0, z: 0 },
-            { x: 1, y: 1.5, z: -1 },
-            { x: 2.5, y: 2.5, z: -1.5 },
-            { x: 4, y: 3, z: -2 },
-            { x: 5.5, y: 3.2, z: -2.5 },
+            { x: 1, y: 1.4, z: -1 },
+            { x: 2.4, y: 2.3, z: -1.5 },
+            { x: 3.4, y: 2.4, z: -1.8 },
           ],
         },
         {
-          branch: 2,
+          name: "bugfix/header",
+          color: 0xa371f7,
           points: [
             { x: -2, y: 0, z: 0 },
             { x: -1, y: -1.2, z: 1 },
             { x: 0.5, y: -2, z: 1.5 },
-            { x: 2, y: -2.5, z: 2 },
+            { x: 2, y: -2.4, z: 2 },
           ],
         },
         {
-          branch: 3,
+          name: "release/v2",
+          color: 0xd29922,
           points: [
             { x: 4, y: 0, z: 0 },
-            { x: 5, y: 1.8, z: 1.5 },
-            { x: 6, y: 2.5, z: 2 },
+            { x: 5, y: 1.6, z: 1.4 },
+            { x: 6, y: 2.3, z: 1.8 },
           ],
         },
       ];
 
-      function createCommitNode(x, y, z, color, size = 0.35) {
-        const geo = new THREE.SphereGeometry(size, 24, 24);
+      // The merge: feature/login's tip curves back into main at x = 4.
+      const mergeFrom = branchData[1].points[branchData[1].points.length - 1];
+      const mergeTo = { x: 4, y: 0, z: 0 };
+      const mergeCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(mergeFrom.x, mergeFrom.y, mergeFrom.z),
+        new THREE.Vector3(4, 1.6, -0.8),
+        new THREE.Vector3(mergeTo.x, mergeTo.y, mergeTo.z),
+      ]);
+
+      function toVec3(points) {
+        return points.map((p) => new THREE.Vector3(p.x, p.y, p.z));
+      }
+
+      function createTube(curve, color, radius = 0.045, opacity = 0.85) {
+        const geo = new THREE.TubeGeometry(curve, 80, radius, 10, false);
         const mat = new THREE.MeshStandardMaterial({
           color,
           emissive: color,
-          emissiveIntensity: 0.35,
-          metalness: 0.3,
-          roughness: 0.4,
+          emissiveIntensity: 0.7,
+          metalness: 0.2,
+          roughness: 0.5,
+          transparent: true,
+          opacity,
+        });
+        return new THREE.Mesh(geo, mat);
+      }
+
+      function createCommitNode(x, y, z, color, size = 0.32) {
+        const geo = new THREE.IcosahedronGeometry(size, 2);
+        const mat = new THREE.MeshStandardMaterial({
+          color,
+          emissive: color,
+          emissiveIntensity: 0.45,
+          metalness: 0.35,
+          roughness: 0.35,
         });
         const mesh = new THREE.Mesh(geo, mat);
         mesh.position.set(x, y, z);
-        mesh.userData = { baseY: y, phase: Math.random() * Math.PI * 2 };
+        mesh.userData = {
+          baseY: y,
+          baseIntensity: 0.45,
+          phase: x * 0.7 + y * 1.3 + z, // deterministic, avoids Math.random
+        };
+
+        // soft glow sprite around the node
+        const glow = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex,
+            color,
+            transparent: true,
+            opacity: 0.55,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          })
+        );
+        glow.scale.setScalar(size * 6);
+        mesh.add(glow);
         return mesh;
       }
 
-      function createBranchLine(points, color) {
-        const verts = points.flatMap((p) => [p.x, p.y, p.z]);
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute(
-          "position",
-          new THREE.Float32BufferAttribute(verts, 3)
-        );
-        const mat = new THREE.LineBasicMaterial({
-          color,
-          transparent: true,
-          opacity: 0.6,
-        });
-        return new THREE.Line(geo, mat);
-      }
-
-      function createGlowRing(x, y, z, color, radius = 0.6) {
-        const geo = new THREE.RingGeometry(radius - 0.04, radius, 32);
-        const mat = new THREE.MeshBasicMaterial({
-          color,
-          transparent: true,
-          opacity: 0.25,
-          side: THREE.DoubleSide,
-        });
-        const ring = new THREE.Mesh(geo, mat);
-        ring.position.set(x, y, z);
-        ring.rotation.x = -Math.PI / 2;
-        return ring;
-      }
+      let mergeTube = null;
 
       function buildGraph() {
         branchData.forEach((bd) => {
-          const color = BRANCH_COLORS[bd.branch % BRANCH_COLORS.length];
-          const line = createBranchLine(bd.points, color);
-          graphGroup.add(line);
-          branchLines.push(line);
+          const curve = new THREE.CatmullRomCurve3(toVec3(bd.points));
+          graphGroup.add(createTube(curve, bd.color));
 
           bd.points.forEach((p, i) => {
-            const size = i === 0 || i === bd.points.length - 1 ? 0.45 : 0.32;
-            const node = createCommitNode(p.x, p.y, p.z, color, size);
+            const size = i === bd.points.length - 1 ? 0.42 : 0.3;
+            const node = createCommitNode(p.x, p.y, p.z, bd.color, size);
             graphGroup.add(node);
             nodeMeshes.push(node);
-
-            if (i === bd.points.length - 1) {
-              const ring = createGlowRing(p.x, p.y, p.z, color);
-              graphGroup.add(ring);
-            }
           });
+
+          // branch label at the tip
+          const tip = bd.points[bd.points.length - 1];
+          const label = makeLabelSprite(bd.name, bd.color);
+          label.position.set(tip.x, tip.y + 0.7, tip.z);
+          graphGroup.add(label);
         });
+
+        // merge connection (dimmed until the Merge topic)
+        mergeTube = createTube(mergeCurve, 0x238636, 0.05, 0.0);
+        graphGroup.add(mergeTube);
       }
 
       buildGraph();
 
-      /* ── Floating particles (commit activity) ── */
+      /* ── Flowing data packets ── */
+      // A packet that travels the main branch (commit activity).
+      const mainCurve = new THREE.CatmullRomCurve3(toVec3(branchData[0].points));
+
+      function createPacket(color, scaleMul = 1) {
+        const sprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex,
+            color,
+            transparent: true,
+            opacity: 0.9,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          })
+        );
+        sprite.scale.setScalar(0.55 * scaleMul);
+        return sprite;
+      }
+
+      const mainPacket = createPacket(0x79c0ff);
+      scene.add(mainPacket);
+
+      // Merge packet: only animates during the Merge topic.
+      const mergePacket = createPacket(0x3fb950, 1.1);
+      mergePacket.visible = false;
+      scene.add(mergePacket);
+
+      /* ── Floating particles (ambient commit activity) ── */
       function createParticleField(count, color) {
         const positions = new Float32Array(count * 3);
         const velocities = [];
         for (let i = 0; i < count; i++) {
-          positions[i * 3] = (Math.random() - 0.5) * 20;
+          positions[i * 3] = (Math.random() - 0.5) * 22;
           positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
-          positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 22;
           velocities.push({
-            x: (Math.random() - 0.5) * 0.02,
-            y: Math.random() * 0.015 + 0.005,
-            z: (Math.random() - 0.5) * 0.02,
+            x: (Math.random() - 0.5) * 0.015,
+            y: Math.random() * 0.012 + 0.004,
+            z: (Math.random() - 0.5) * 0.015,
           });
         }
         const geo = new THREE.BufferGeometry();
         geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         const mat = new THREE.PointsMaterial({
           color,
-          size: 0.08,
+          size: 0.07,
           transparent: true,
-          opacity: 0.7,
+          opacity: 0.6,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         });
@@ -600,72 +857,47 @@
         return pts;
       }
 
-      const particles1 = createParticleField(200, 0x58a6ff);
-      const particles2 = createParticleField(120, 0x238636);
+      const particles1 = createParticleField(180, 0x58a6ff);
+      const particles2 = createParticleField(110, 0x238636);
       scene.add(particles1, particles2);
-      particleSystems.push(particles1, particles2);
 
       /* ── Grid floor ── */
-      const gridHelper = new THREE.GridHelper(24, 24, 0x21262d, 0x161b22);
+      const gridHelper = new THREE.GridHelper(28, 28, 0x21262d, 0x161b22);
       gridHelper.position.y = -3.5;
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.5;
       scene.add(gridHelper);
 
-      /* ── PR merge arrow (hidden by default) ── */
-      const arrowGroup = new THREE.Group();
-      arrowGroup.visible = false;
-      const arrowShape = new THREE.Shape();
-      arrowShape.moveTo(0, 0);
-      arrowShape.lineTo(3, 0);
-      arrowShape.lineTo(3, -0.3);
-      arrowShape.lineTo(4, 0.5);
-      arrowShape.lineTo(3, 1.3);
-      arrowShape.lineTo(3, 1);
-      arrowShape.lineTo(0, 1);
-      arrowShape.closePath();
-      const arrowGeo = new THREE.ExtrudeGeometry(arrowShape, {
-        depth: 0.15,
-        bevelEnabled: false,
-      });
-      const arrowMat = new THREE.MeshStandardMaterial({
-        color: 0xd29922,
-        emissive: 0xd29922,
-        emissiveIntensity: 0.3,
-      });
-      const arrowMesh = new THREE.Mesh(arrowGeo, arrowMat);
-      arrowMesh.position.set(-2, 4, 0);
-      arrowGroup.add(arrowMesh);
-      scene.add(arrowGroup);
-
       /* ── Scene state per topic ── */
-      const targetCameraPos = new THREE.Vector3(0, 4, 14);
-      let highlightColor = new THREE.Color(0x58a6ff);
+      const targetCameraPos = new THREE.Vector3(0, 5, 16);
+      let mergeActive = false;
+      let commitFocus = false;
 
       function updateScene(topic) {
-        highlightColor.set(topic.color);
         pointLight.color.set(topic.color);
 
         const positions = {
-          intro: new THREE.Vector3(0, 5, 16),
-          repo: new THREE.Vector3(8, 3, 10),
-          clone: new THREE.Vector3(-10, 2, 8),
-          commit: new THREE.Vector3(2, 6, 8),
-          branch: new THREE.Vector3(0, 8, 12),
-          pr: new THREE.Vector3(-4, 3, 12),
-          merge: new THREE.Vector3(0, 2, 10),
-          issues: new THREE.Vector3(6, 5, 14),
+          intro: new THREE.Vector3(0, 5, 17),
+          repo: new THREE.Vector3(8, 3, 11),
+          clone: new THREE.Vector3(-10, 2, 9),
+          commit: new THREE.Vector3(2, 4, 8),
+          branch: new THREE.Vector3(3, 4, 9),
+          pr: new THREE.Vector3(-2, 4, 12),
+          merge: new THREE.Vector3(5, 2.5, 9),
+          issues: new THREE.Vector3(6, 5, 15),
         };
         targetCameraPos.copy(positions[topic.scene] || positions.intro);
 
-        arrowGroup.visible = topic.scene === "pr" || topic.scene === "merge";
-
-        nodeMeshes.forEach((n) => {
-          n.material.emissive.set(topic.color);
-          n.material.emissiveIntensity =
-            topic.scene === "commit" ? 0.8 : 0.35;
-        });
+        mergeActive = topic.scene === "merge";
+        commitFocus = topic.scene === "commit";
+        mergePacket.visible = mergeActive;
 
         controls.autoRotateSpeed =
-          topic.scene === "branch" ? 1.2 : topic.scene === "merge" ? 0.15 : 0.4;
+          topic.scene === "branch"
+            ? 0.9
+            : topic.scene === "merge"
+            ? 0.25
+            : 0.4;
       }
 
       updateScene(topics[0]);
@@ -679,6 +911,7 @@
 
       /* ── Animation loop ── */
       const clock = new THREE.Clock();
+      const tmpVec = new THREE.Vector3();
 
       function animateParticles(pts) {
         const pos = pts.geometry.attributes.position;
@@ -689,8 +922,8 @@
           pos.array[i * 3 + 2] += vels[i].z;
           if (pos.array[i * 3 + 1] > 8) {
             pos.array[i * 3 + 1] = -4;
-            pos.array[i * 3] = (Math.random() - 0.5) * 20;
-            pos.array[i * 3 + 2] = (Math.random() - 0.5) * 20;
+            pos.array[i * 3] = (Math.random() - 0.5) * 22;
+            pos.array[i * 3 + 2] = (Math.random() - 0.5) * 22;
           }
         }
         pos.needsUpdate = true;
@@ -701,29 +934,45 @@
         const t = clock.getElapsedTime();
 
         // Smooth camera transition
-        camera.position.lerp(targetCameraPos, 0.02);
+        camera.position.lerp(targetCameraPos, 0.025);
 
-        // Pulse commit nodes
+        // Gentle commit-node motion (kept soft so bloom doesn't strobe)
         nodeMeshes.forEach((n) => {
           n.position.y =
-            n.userData.baseY + Math.sin(t * 1.5 + n.userData.phase) * 0.08;
-          n.scale.setScalar(1 + Math.sin(t * 2 + n.userData.phase) * 0.06);
+            n.userData.baseY + Math.sin(t * 1.2 + n.userData.phase) * 0.06;
+          n.scale.setScalar(1 + Math.sin(t * 1.6 + n.userData.phase) * 0.05);
+          const boost = commitFocus ? 0.4 : 0;
+          n.material.emissiveIntensity =
+            n.userData.baseIntensity +
+            boost +
+            Math.sin(t * 1.6 + n.userData.phase) * 0.1;
         });
 
-        // Animate PR arrow
-        if (arrowGroup.visible) {
-          arrowGroup.position.y = 3.5 + Math.sin(t * 2) * 0.3;
-          arrowGroup.rotation.z = Math.sin(t) * 0.1;
+        // Main-branch packet flows left → right, looping
+        const mp = (t * 0.08) % 1;
+        mainCurve.getPointAt(mp, tmpVec);
+        mainPacket.position.copy(tmpVec);
+        mainPacket.material.opacity = 0.5 + Math.sin(mp * Math.PI) * 0.4;
+
+        // Merge visualization: fade the merge tube in and run a packet along it
+        const targetMergeOpacity = mergeActive ? 0.85 : 0.0;
+        mergeTube.material.opacity +=
+          (targetMergeOpacity - mergeTube.material.opacity) * 0.06;
+        if (mergeActive) {
+          const gp = (t * 0.18) % 1;
+          mergeCurve.getPointAt(gp, tmpVec);
+          mergePacket.position.copy(tmpVec);
+          mergePacket.material.opacity = 0.4 + Math.sin(gp * Math.PI) * 0.6;
         }
 
-        // Pulse point light
-        pointLight.intensity = 1.2 + Math.sin(t * 1.5) * 0.4;
+        // Gentle point-light pulse
+        pointLight.intensity = 1.3 + Math.sin(t * 1.2) * 0.25;
 
         animateParticles(particles1);
         animateParticles(particles2);
 
         controls.update();
-        renderer.render(scene, camera);
+        composer.render();
       }
 
       animate();
@@ -732,6 +981,8 @@
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        composer.setSize(window.innerWidth, window.innerHeight);
+        bloomPass.resolution.set(window.innerWidth, window.innerHeight);
       });
     </script>
   </body>
